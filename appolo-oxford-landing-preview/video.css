@@ -2,5 +2,5 @@
 .customer-reaction-player{padding:0;border:3px solid #d6b568;border-radius:16px;background:transparent;overflow:hidden;box-shadow:0 16px 38px rgba(0,0,0,.23)}
 .customer-reaction-player video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:12px;background:#0a1420}
 @media(max-width:760px){.customer-reaction-section .reaction-wrap{grid-template-columns:1fr;gap:24px}.customer-reaction-player{width:100%;max-width:470px;padding:0}}
-#new-treatments .customer-reaction-player{width:100%;max-width:760px;margin:32px auto 0;scroll-margin-top:20px}
-@media(max-width:760px){#new-treatments .customer-reaction-player{width:100%;margin-top:24px}}
+.reference-content > .customer-reaction-player{order:5;width:calc(100% - 36px);max-width:760px;margin:32px auto;scroll-margin-top:20px}
+@media(max-width:760px){.reference-content > .customer-reaction-player{margin:24px auto}}

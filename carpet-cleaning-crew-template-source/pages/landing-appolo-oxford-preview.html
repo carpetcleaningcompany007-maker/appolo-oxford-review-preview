@@ -2471,6 +2471,7 @@
   <link rel="stylesheet" href="landing-telford-van-preview.css" />
 <link rel="stylesheet" href="../../appolo-oxford-landing-preview/restored.css">
 <link rel="stylesheet" href="../../appolo-oxford-landing-preview/video.css">
+<link rel="stylesheet" href="../../appolo-oxford-landing-preview/blended-hero.css">
 </head>
   <body>
     <div class="topnote">
@@ -2495,7 +2496,7 @@
         <div class="header-proof"><div class="google-rating"><b>G</b><div><strong>Google Rating 5.0</strong><span>★★★★★ · 216 reviews</span></div></div><div class="header-phone"><small>Call For A Friendly Quote:</small><a href="tel:07936838502">07936 838502</a></div></div>
       </div>
     </header>
-    <main id="top">
+    <main id="top"><div class="oxford-blend"><div class="oxford-blend-content"><span class="oxford-blend-kicker">Your local carpet cleaning specialist</span><h1>Professional Carpet and Upholstery Cleaning in Oxford</h1><p>Professional cleaning and personal service for a fresher, cleaner home.</p><a class="oxford-blend-cta" href="#quoteStepOne">GET YOUR FREE CLEANING QUOTE →</a><div class="oxford-blend-ticks"><span>Professional deep cleaning</span><span>Personal service from Appolo</span><span>Oxford &amp; surrounding areas</span></div></div><div class="oxford-blend-stamps" aria-label="Professional deep cleaning and local carpet cleaning"><div class="oxford-stamp"><small>PROFESSIONAL</small><strong>DEEP<br>CLEAN</strong><small>CARPET &amp; UPHOLSTERY CARE</small></div><div class="oxford-stamp oxford-stamp-blue"><small>YOUR LOCAL</small><strong>CARPET<br>CLEANER</strong><small>OXFORD &amp; OXFORDSHIRE</small></div></div><small class="oxford-blend-note">Illustrative image</small></div>
       <section class="hero">
         <div class="wrap hero-grid">
           <div>
@@ -3754,12 +3755,13 @@ Hello, I’d like some help with carpet cleaning.</textarea
       const poster = document.getElementById('customerReactionPreview');
       const watch = document.getElementById('customerReactionWatch');
       const videoSection = document.getElementById('customer-reaction');
-      const treatments = document.querySelector('#new-treatments .wrap');
+      const content = document.querySelector('.reference-content');
+      const results = document.querySelector('#new-results');
       const videoPlayer = videoSection && videoSection.querySelector('.customer-reaction-player');
-      if (treatments && videoSection && videoPlayer) {
+      if (content && results && videoSection && videoPlayer) {
         videoSection.removeAttribute('id');
         videoPlayer.id = 'customer-reaction';
-        treatments.appendChild(videoPlayer);
+        content.insertBefore(videoPlayer, results);
         videoSection.remove();
       }
       if (video) { const start = () => video.play().catch(() => {}); if (video.readyState >= 2) start(); else video.addEventListener('canplay', start, { once: true }); }
