@@ -242,4 +242,4 @@ function renderQuotation(){if(!method){show('estimate');return;}const q=quote(ra
  const lines=Array.from(t.rows,tr=>Array.from(tr.cells,c=>c.textContent).join(' · '));
  prepareRequest([title,...lines,'Estimated total: '+money(q.total),...detail,note].filter(Boolean).join('\n'));}
 
-openStudio();</script></body></html>
+if(!new URLSearchParams(location.search).has('start')) openStudio();</script></body></html>
