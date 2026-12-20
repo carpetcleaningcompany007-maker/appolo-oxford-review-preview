@@ -45,11 +45,11 @@ function removeRoom(){areas.splice(index,1);move(Math.max(0,index-1))}
 function pager(i,len,fn){return len<2?'':'<div class="row">'+button('‹ Prev',fn+'('+((i+len-1)%len)+')','quiet')+'<center>'+(i+1)+' / '+len+'</center>'+button('Next ›',fn+'('+((i+1)%len)+')','quiet')+'</div>'}
 function way(walk){
  const person=walk?`<g fill="#075da9" opacity=".5">${[56,78,100,122].map((x,i)=>'<g transform="translate('+x+' '+(i%2?94:80)+') rotate(-12)"><ellipse rx="6" ry="3.5"/><circle cx="-10" r="2.6"/></g>').join('')}</g>
- <path d="M151 49l-16 1-11 12" stroke="#15639c" stroke-width="9"/>
- <path d="M149 68l-8 18-16 14M153 70l16 13 11 18" stroke="#133657" stroke-width="12"/>
- <path d="M122 100l6 5M180 102h10" stroke="#091f3b" stroke-width="7"/>
+ <path d="M151 49l-13 10-6 12" stroke="#15639c" stroke-width="9"/>
+ <path d="M149 68l-2 17-10 15M153 70l9 15 4 17" stroke="#133657" stroke-width="12"/>
+ <path d="M135 100l8 5M166 103h10" stroke="#091f3b" stroke-width="7"/>
  <path d="M148 47l3 19" stroke="#0682ca" stroke-width="23"/>
- <path d="M151 46l12 13 13-7" stroke="#075da9" stroke-width="9"/><path d="M177 52l4-2" stroke="#bb7247" stroke-width="7"/>
+ <path d="M151 46l8 15 12 6" stroke="#075da9" stroke-width="9"/><path d="M172 68l3 1" stroke="#bb7247" stroke-width="7"/>
  <circle cx="150" cy="26" r="11" fill="#d99260"/><path d="M140 33q-9-22 11-20 10 1 11 9l-15 1-2 10Z" fill="#102e47"/>`:`
  <path d="M42 98H177" stroke="#573d14" stroke-width="9"/><path d="M42 98H177" stroke="#ffca36" stroke-width="6"/><path d="M45 96H170" stroke="#82531b" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="butt"/><path d="M42 90v11" stroke="#12314b" stroke-width="4"/>
  <path d="M184 69l-18 5-8 19M183 70l-9 19 25 1" stroke="#143859" stroke-width="14"/><path d="M198 91l4-8" stroke="#092139" stroke-width="8"/>
