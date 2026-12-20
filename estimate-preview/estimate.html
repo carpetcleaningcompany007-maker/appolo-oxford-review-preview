@@ -38,6 +38,9 @@ main:has(.cleanOption){padding:4px 9px}
 #view .guideList{margin:0;padding-left:19px;font:14px/1.3 system-ui}
 .guideList li+li{margin-top:5px}
 #view:has(.guideList)>p{display:none}
+#view:has(.guideList)>p.budgetNote,.budgetNote{display:block;grid-column:1/-1;margin:0;font:500 13px/1.2 system-ui;color:#375469}
+@media(max-height:750px){main:has(.cleanOption) .ask{font-size:0;padding:0}main:has(.cleanOption) .ask:after{content:'Need help? Message us on WhatsApp';font-size:12px}}
+@media(max-height:620px){.budgetNote{font-size:12px}}
 @media(max-height:790px){
 #view:has(.guideList){gap:6px;padding:5px 0}
 main:has(.guideList){padding:8px 12px}
@@ -172,7 +175,7 @@ function pickService(value){
  $('nextClean').disabled=false;$('selectionLabel').textContent=(value==='deep'?'Deep Clean':'Standard Clean')+' selected';
 }
 function cleanOption(value,title,items){
- return '<label class="cleanOption"><input type="radio" name="service" value="'+value+'" onchange="pickService(this.value)" '+(method===value?'checked':'')+'><span class="serviceName"><span class="optNum"><span>'+(value==='deep'?'The best possible job':'The cheapest possible quote')+'</span>'+(value==='deep'?'<em>Recommended</em>':'')+'</span><strong>'+title+'</strong></span><span class="unitRate">£'+(value==='deep'?4:3)+'<small> / m²</small></span><ul>'+items+'</ul></label>'
+ return '<label class="cleanOption"><input type="radio" name="service" value="'+value+'" onchange="pickService(this.value)" '+(method===value?'checked':'')+'><span class="serviceName"><span class="optNum"><span>'+(value==='deep'?'The best possible job':'The cheapest possible quote')+'</span>'+(value==='deep'?'<em>Recommended</em>':'')+'</span><strong>'+title+'</strong></span><span class="unitRate">£'+(value==='deep'?4:3)+'<small> / m²</small></span>'+(value==='standard'?'<span class="budgetNote">This is the service commonly advertised as the budget clean all over the internet.</span>':'')+'<ul>'+items+'</ul></label>'
 }
 function cleanScreen(){
  screen(1,'What are you looking for? The cheapest possible quote or the best possible job?', '<div class="stack" role="radiogroup" aria-label="Which clean would you like?">'+cleanOption('standard','Standard Clean (Internet Special)','<li><b>Professional pre-vacuum</b></li><li><b>In-tank detergent</b> and wand rinse to extract dirt.</li>')+cleanOption('deep','Professional Deep Clean',openingList)+'</div>',null,null,null,'£80 minimum · No booking required');
@@ -203,7 +206,7 @@ function show(s){
  stage=s;
  const deep=method==='deep',r=areas[index],q=quote(rate()),same=quote(3).total===quote(4).total;
  if(s==='start')cleanScreen();
- if(s==='guide')screen(2,names[method],'<p>'+(deep?'For the best result, we recommend our most thorough clean.':'For the lowest starting price, choose our Internet Special.')+'</p><div class="panel"><b>£'+rate()+' per m² · £3 per stair</b><small>£80 minimum for either clean</small></div><ul class="guideList">'+(deep?deepList:'<li>We professionally pre-vacuum your carpets.</li><li>We use an in-tank detergent rinse and extract with the wand.</li><li>No separate pre-spray, machine brushing or fresh-water rinse.</li>')+'</ul>'+button(deep?'See Standard Clean instead':'See Professional Deep Clean instead',"choose('"+(deep?'standard':'deep')+"')",'quiet'),'start','Use this clean →',to('areas'),deep?'Recommended for a deep clean':'Lowest rate per square metre');
+ if(s==='guide')screen(2,names[method],'<p class="'+(deep?'':'budgetNote')+'">'+(deep?'For the best result, we recommend our most thorough clean.':'This is the service commonly advertised as the budget clean all over the internet.')+'</p><div class="panel"><b>£'+rate()+' per m² · £3 per stair</b><small>£80 minimum for either clean</small></div><ul class="guideList">'+(deep?deepList:'<li>We professionally pre-vacuum your carpets.</li><li>We use an in-tank detergent rinse and extract with the wand.</li><li>No separate pre-spray, machine brushing or fresh-water rinse.</li>')+'</ul>'+button(deep?'See Standard Clean instead':'See Professional Deep Clean instead',"choose('"+(deep?'standard':'deep')+"')",'quiet'),'start','Use this clean →',to('areas'),deep?'Recommended for a deep clean':'Lowest rate per square metre');
  if(s==='areas')areaList();
  if(s==='room'){screen(3,'Which area?', '<label>Room or area'+selectRoom+'</label><label id="customWrap" hidden>Room name (optional)<input maxlength="50" id="customRoom" placeholder="For example, garden room"></label><strong>How would you like to measure it?</strong><div class="ways">'+way(false)+way(true)+'</div>'+card('Unsure how to measure?','We also offer fixed pricing. Send us your room list and we’ll get back to you with a price.',"show('fixed')"),'areas');$('room-name').value=draft.name||'';$('customRoom').value=draft.custom||'';$('room-name').onchange=()=>{$('customWrap').hidden=$('room-name').value!=='Other room'};$('room-name').onchange()}
  if(s==='measure'){
