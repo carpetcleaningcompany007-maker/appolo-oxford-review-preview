@@ -402,7 +402,7 @@ function renderExtras(){
  el.replaceChildren();
  el.hidden=!summary&&!notes;
  if(summary){
-  if(items)el.append(make('strong','Priced separately · '+items),document.createElement('br'));
+  if(otherChoice&&otherText.trim())el.append(make('strong','Other request · '+otherText.trim()),document.createElement('br'));
   if(concerns){
    el.append(make('strong',concerns),document.createElement('br'));
    if(stainDetails.trim())el.append(stainDetails.trim(),document.createElement('br'));
@@ -518,8 +518,10 @@ function prepareRequest(body){
  update()
 }
 function renderQuotation(){if(!method){show('estimate');return;}const q=quote(rate()),title=method==='deep'?'Professional Deep Clean (Recommended)':'Standard Clean (Internet Special)';$('paper-method').textContent=title;$('paper-method-detail').textContent=method==='deep'?'Professional pre-vacuum, specialist solution left to work on stains, counter-rotating brush agitation and professional steam cleaning with our £25,000 truck mount (up to 225°F at the machine).':'Professional pre-vacuum. We use an in-tank detergent rinse and extract with the wand.';$('quote-date').textContent=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(new Date());const detail=[['Prepared for','quote-name'],['Property','quote-address'],['Postcode','quote-postcode'],['Email','quote-email'],['Telephone','quote-phone']].map(([label,id])=>(details[id]||'').trim()?label+': '+(details[id]||'').trim():'').filter(Boolean);$('paper-customer').hidden=!detail.length;$('paper-customer').textContent=detail.join('\n');const t=$('paper-lines');t.replaceChildren();function row(a,b,c){const tr=make('tr');tr.append(make('td',a),make('td',b),make('td',c));t.append(tr);}areas.forEach(r=>row(carpetName(r),units(r.area)+' m² × £'+rate()+'/m²'+(r.mode==='steps'?' (approx.)':''),money(Math.round((r.area*rate()+Number.EPSILON)*100)/100)));if(countSteps())row('Carpeted stairs',countSteps()+' × £3',money(q.steps));if(q.adjust)row('Minimum booking adjustment','£80 minimum',money(q.adjust));
+ for(const item of extraItems)if(requested.has(item))row(item,'Requested','To confirm');
+ if(otherChoice&&otherText.trim())row('Other request','See notes','To confirm');
  if(treatmentName())row(treatmentName(),spotCount?spotCount+(spotCount==='1'?' area':' areas'):'Requested','To confirm');
- $('totalTitle').textContent=extraSummary()?'Carpet estimate':'Estimated total';$('paper-total').textContent=money(q.total);const note=[(details['quote-note']||'').trim(),extraSummary(),extraSummary()?'Please confirm any additional costs before booking.':''].filter(Boolean).join('\n');renderExtras();
+ $('totalTitle').textContent=extraSummary()?'Carpet estimate':'Estimated total';$('paper-total').textContent=money(q.total);const note=[(details['quote-note']||'').trim(),selections(issues),selections(issues)&&stainDetails.trim(),description.trim(),otherChoice&&otherText.trim(),extraSummary()?'Please confirm any additional costs before booking.':''].filter(Boolean).join('\n');renderExtras();
  const lines=Array.from(t.rows,tr=>Array.from(tr.cells,c=>c.textContent).join(' · '));
  prepareRequest([title,...lines,'Estimated total: '+money(q.total),...detail,note].filter(Boolean).join('\n'));}
 
