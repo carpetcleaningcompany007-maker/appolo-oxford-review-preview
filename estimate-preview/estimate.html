@@ -266,6 +266,120 @@ main:has(.roomPicker){padding:5px 9px}
 #view:has(#treatmentStatus) #explain{height:42px}
 main:has(#treatmentStatus) .ask{font-size:0;padding:3px 0}
 main:has(#treatmentStatus) .ask:after{content:'Need help? WhatsApp us';font-size:12px}
+}</style><style>@media screen and (max-width:760px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body:has(#studio[open]){overflow:hidden}
+#studio[open]{width:min(100%,560px);max-width:100%;max-height:100vh;max-height:100dvh;grid-template-columns:minmax(0,1fr);overscroll-behavior:contain;overflow:auto;font-size:16px;line-height:1.42}
+#studio main{padding:14px 16px;min-height:0}
+#studio header{font-size:14px;line-height:1.25}
+#studio header img{display:none}
+#studio header button{min-height:40px}
+#studio #compareButton{font-size:14px}
+#studio #view{grid-template-columns:minmax(0,1fr);min-width:0;gap:12px;padding:14px 0}
+#studio :is(.stack,.receipt,.panel,.sheet,.quoteFaq,.choice,.ways button,fieldset,.sendBox,footer,header)>*{min-width:0;overflow-wrap:anywhere}
+#studio :is(input,select,textarea){font-size:16px}
+#studio :is(small,.ways small,.choice small,.ask,.quiet,.slimTools button,.slimTools a,.sendBox summary,.quoteFaq p,.roomGrid label,.ticks label,.measured,label){font-size:15px;line-height:1.38}
+#studio .ask{display:block;font-size:14px;padding:8px 0 0}
+#studio .ask:after{content:none}
+#studio main:has(.cleanOption,.finalHelp)>.ask{display:none}
+#studio #actions button{min-height:44px;font-size:16px}
+#studio #actions{padding:9px 0 0}
+#studio #actions .helpLink:after{font-size:14px}
+#studio .measured b{max-width:none;white-space:normal;overflow:visible;text-overflow:clip}
+#studio .measured{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 6px}
+#studio .measured span{grid-column:1;font-size:14px}
+#studio .measured button{grid-row:1/3;min-height:40px}
+#studio .measured button:first-of-type{grid-column:2}
+#studio .measured button:last-of-type{grid-column:3}
+#studio .roomGrid label{min-height:38px}
+#studio .ticks label{min-height:43px}
+#studio #view .guideList,#studio #slideBody,#studio .budgetNote,#studio .cleanOption ul{font:400 16px/1.38 system-ui}
+#studio .cleanOption{padding:11px;gap:7px 9px}
+#studio .cleanOption strong{font-size:18px}
+#studio .cleanOption .unitRate small{font-size:14px;display:inline}
+#studio #title{font-size:24px;line-height:1.14}
+#studio .cleanOption li+li{margin-top:5px}
+#studio.comparing #slides{overflow:clip;min-height:0}
+#studio #slideBody h2{font-size:23px}
+#studio #slideBody .compareItem{padding:10px 12px}
+#studio .sheet{font:16px/1.43 system-ui;font-variant-numeric:tabular-nums;color:#112f48}
+#studio .sheet h3{font-size:19px;line-height:1.25}
+#studio .sheet :is(.issuer,.letter span,small){font-size:15px;color:#334f65}
+#studio .sheet p{color:#304d63}
+#studio .sheet .issuer{padding:8px 0 12px}
+#studio .sheet .letter img{width:62px}
+#studio .sheet .letter h2{font-size:26px}
+#studio .sheet table,#studio .sheet tbody{display:block;width:100%}
+#studio .sheet thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#studio .sheet table{border-top:2px solid #0a609c}
+#studio .sheet tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;border-bottom:1px solid #c9dce7;padding:10px 0}
+#studio .sheet td{border:0;padding:0;font-size:16px;line-height:1.27}
+#studio .sheet td:first-child{font-weight:700}
+#studio .sheet td:nth-child(2){grid-column:1;font-size:15px;color:#415f76}
+#studio .sheet td:last-child{grid-column:2;grid-row:1/3;font-weight:650;color:#075890;white-space:normal;max-width:9em}
+#studio .balance{justify-content:space-between;flex-wrap:wrap;gap:4px;background:#eff7fc;padding:12px;border-radius:0 0 8px 8px;margin-bottom:14px}
+#studio .balance b{font-size:24px}
+#studio .terms{padding-left:10px}
+#studio .slimTools :is(a,button){padding:10px 0}
+#studio .sendBox #emailAppolo{font-size:16px}
+#studio :is(.finalHelp,.ownerNote){font-size:16px}
+.home :is(.welcome,.visit,.direct,.direct a[href],.direct small){font-size:15px}
+}
+@media screen and (max-width:540px){
+#studio[open]{border-radius:0;min-height:100vh;min-height:100dvh;align-content:start}
+#studio main,#studio.comparing #slides{min-height:100dvh;padding: max(10px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom))}
+#studio main:has(.receipt){min-height:0}
+#studio #actions{margin-top:auto}
+}
+@media screen and (max-width:760px) and (max-height:799px){
+#studio main{padding:8px 12px}
+#studio #view{padding:8px 0;gap:8px}
+#studio .budgetNote,#studio .cleanOption ul,#studio #slideBody{font-size:15px;line-height:1.3}
+#studio .cleanOption{padding:8px;gap:5px 7px}
+#studio .cleanOption li+li{margin-top:3px}
+#studio #title{font-size:21px}
+#studio .cleanOption strong{font-size:16px}
+#studio #actions{padding-top:5px}
+#studio .roomGrid label{min-height:33px}
+#studio progress{margin-top:6px;height:4px}
+}
+
+.compactSteps{display:none}
+@media screen and (max-width:760px) and (max-height:749px),screen and (max-width:359px){
+#studio .cleanOption ul,#studio .cleanOption .budgetNote{display:none}
+#studio .cleanOption .compactSteps{display:block;grid-column:1/-1;font:15px/1.3 system-ui;color:#243f55}
+#studio #view .guideList{font-size:15px;line-height:1.28}
+#studio .ways svg{max-height:64px}
+#studio .ways button,#studio .choice{padding:6px}
+#studio #view:has(.ways) .stack{gap:6px}
+#studio .ticks label{padding:6px}
+#studio #view:has(.guideList) .eyebrow{display:none}
+#studio #view:has(.guideList) li+li{margin-top:4px}
+#studio #view:has(.cleanOption) .stack{gap:6px}
+}
+@media screen and (max-width:760px){
+#studio main>.ask{font-size:0;padding:4px 0}
+#studio main>.ask:after{content:'Need help? WhatsApp us';font:600 15px/1.35 system-ui}
+}
+@media screen and (max-width:760px) and (max-height:610px){
+#studio #view:has(.guideList) .guideList{margin:0}
+#studio main:has(.ways){position:relative;padding-bottom:6px}
+#studio main:has(.ways)>.ask{position:absolute;bottom:12px;left:14px}
+#studio main:has(.ways) #actions{padding-left:98px}
+#studio main:has(.ways)>.ask:after{content:'WhatsApp'}
+#studio #slideBody .compareItem{padding:5px 9px}
+#studio.comparing #slides{gap:5px;padding-block:6px}
+}
+@media screen and (max-height:610px) and (max-width:760px){
+#studio #view:has(.guideList){gap:4px;padding:5px 0}
+#studio main:has(.guideList) #compareButton{max-width:91px;line-height:1.1}
+#studio main:has(.guideList) header{gap:3px}
+#studio main:has(.guideList)>.ask{padding:0}
+}
+@media screen and (max-width:359px) and (max-height:610px){
+#studio #view .guideList{letter-spacing:-.18px;line-height:1.24}
+#studio main:has(.guideList){padding-block:4px}
+#studio #view:has(.guideList) .panel{padding:3px 8px}
 }</style></head><body>
 <div class="home"><img src="https://www.appolocleaningservices.co.uk/ads/oxford/assets/appolo/appolo-skyline-logo.png" alt="Appolo Cleaning Services"><h1>Get an instant carpet cleaning estimate using your measurements</h1><button class="primary" onclick="openStudio()">Open my estimate</button><p class="visit"><strong>Based in Oxford?</strong> We’re happy to pop round, measure your rooms and give you a price. <a href="tel:07936838502">Call to arrange a home visit</a></p><div class="direct"><strong>Prefer to talk or send photos?</strong><a class="chatNow" href="https://wa.me/447936838502?text=Hi%20Appolo%2C%20could%20you%20help%20me%20with%20a%20carpet%20cleaning%20quote%3F" target="_blank" rel="noopener">WhatsApp</a><a href="tel:07936838502">Call 07936 838502</a><small>Attach photos in WhatsApp.</small></div><a href="./index.html?v=12">Back to cleaning options</a><button style="background:none;border:none;text-decoration:underline;font-size:14px;padding:2px" onclick="openComparison()">Compare carpet cleaning methods</button></div>
 <dialog id="studio" aria-labelledby="title"><aside><div><strong>Carpet cleaning in Oxford</strong>Instant estimates only<br>£80 minimum · No obligation</div></aside><main><header><img src="https://www.appolocleaningservices.co.uk/ads/oxford/assets/appolo/appolo-skyline-logo.png" alt="Appolo Cleaning Services"><span id="progress"></span><button id="compareButton" onclick="openComparison()">Compare cleans</button><button aria-label="Close estimate" onclick="$('studio').close()">×</button></header><progress id="bar" max="5"></progress><section class="stack" id="view"></section><footer id="actions"></footer><a class="ask" href="https://wa.me/447936838502?text=Hi%20Appolo%2C%20could%20you%20help%20me%20with%20my%20carpet%20cleaning%20estimate%3F" target="_blank" rel="noopener">Unsure about anything? Message us on WhatsApp</a></main><div id="slides" role="region" aria-label="Compare carpet cleans" aria-roledescription="carousel">
@@ -440,7 +554,7 @@ function pickService(value){
  $('nextClean').disabled=false;$('selectionLabel').textContent=(value==='deep'?'Deep Clean':'Standard Clean')+' selected';
 }
 function cleanOption(value,title,items){
- return '<label class="cleanOption"><input type="radio" name="service" value="'+value+'" onchange="pickService(this.value)" '+(method===value?'checked':'')+'><span class="serviceName"><strong>'+title+'</strong>'+(value==='deep'?'<em class="award"><svg aria-hidden="true" viewBox="0 0 40 44" width="34" height="38"><path fill="#cf8405" d="M10 26 6 44l9-5 5 4 5-4 9 5-4-18Z"/><path fill="#ffce52" stroke="#eea919" d="m20 1 5 3 6-.3 2 5.5 5 3-1 6 2 5-5 4-1 5.5-6 1-4 4-5-2-6 1-3-5-6-2 .2-6L1 19l3-5-.2-6 6-1 4-5Z"/><circle cx="20" cy="19" r="13" stroke="#fff4bd" stroke-width="2" fill="#ffbf29"/><path d="m13 19 5 5 9-10" stroke="#092f50" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Recommended</em>':'')+'</span><span class="unitRate">£'+(value==='deep'?4:3)+'<small> / m²</small></span>'+(value==='standard'?'<span class="budgetNote">This is the service commonly advertised as the budget clean all over the internet.</span>':'')+'<ul>'+items+'</ul></label>'
+ return '<label class="cleanOption"><input type="radio" name="service" value="'+value+'" onchange="pickService(this.value)" '+(method===value?'checked':'')+'><span class="serviceName"><strong>'+title+'</strong>'+(value==='deep'?'<em class="award"><svg aria-hidden="true" viewBox="0 0 40 44" width="34" height="38"><path fill="#cf8405" d="M10 26 6 44l9-5 5 4 5-4 9 5-4-18Z"/><path fill="#ffce52" stroke="#eea919" d="m20 1 5 3 6-.3 2 5.5 5 3-1 6 2 5-5 4-1 5.5-6 1-4 4-5-2-6 1-3-5-6-2 .2-6L1 19l3-5-.2-6 6-1 4-5Z"/><circle cx="20" cy="19" r="13" stroke="#fff4bd" stroke-width="2" fill="#ffbf29"/><path d="m13 19 5 5 9-10" stroke="#092f50" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Recommended</em>':'')+'</span><span class="unitRate">£'+(value==='deep'?4:3)+'<small> / m²</small></span>'+(value==='standard'?'<span class="budgetNote">This is the service commonly advertised as the budget clean all over the internet.</span>':'')+'<span class="compactSteps">'+(value==='deep'?'<b>Professional pre-vacuum</b>, specialist spray and counter-rotating brushes. Steam cleaning with our <b>£25,000 truck mount</b> (up to 225°F at the machine).':'The budget clean advertised online. Professional pre-vacuum, in-tank detergent and wand rinse.')+'</span><ul>'+items+'</ul></label>'
 }
 function cleanScreen(){
  screen(1,'What are you looking for? <span>The cheapest possible quote or the best possible job?</span>', '<div class="stack" role="radiogroup" aria-label="Which clean would you like?">'+cleanOption('standard','Standard Clean (Internet Special)','<li><b>Professional pre-vacuum</b></li><li><b>In-tank detergent</b> and wand rinse to extract dirt.</li>')+cleanOption('deep','Professional Deep Clean',openingList)+'</div>',null,null,null,'£80 minimum · No booking required');
