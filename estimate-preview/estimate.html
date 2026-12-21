@@ -224,7 +224,35 @@ main:has(.finalHelp)>.ask{display:none}
 #slideBody .longCopy{display:none}#slideBody .shortCopy{display:inline}
 #slideBody:has(.onlineIntro){line-height:1.24}
 }
-</style><style>@media(max-height:690px){#slideBody:has(.onlineIntro) .compareItem{padding:5px 8px}#slideBody:has(.onlineIntro) .compareItem b{margin-bottom:2px}}</style><style>@media(max-height:780px),(max-width:850px){#slideBody .choiceNote{display:none}}</style></head><body>
+</style><style>@media(max-height:690px){#slideBody:has(.onlineIntro) .compareItem{padding:5px 8px}#slideBody:has(.onlineIntro) .compareItem b{margin-bottom:2px}}</style><style>@media(max-height:780px),(max-width:850px){#slideBody .choiceNote{display:none}}</style><style>
+#view:has(.roomPicker){gap:8px;padding:10px 0}
+.roomPicker{padding:9px 0}.roomGrid{margin:6px 0}
+.roomGrid label{min-height:36px}
+.measuredList .row button{padding:3px}
+.measured{padding:3px 0}
+@media(max-height:760px){
+main:has(.roomPicker){padding:9px 14px}
+#view:has(.roomPicker){padding:5px 0;gap:5px}
+#view:has(.roomPicker) h1{font-size:21px}
+.roomGrid label{min-height:32px;font-size:14px;gap:5px}
+.roomPicker{padding:5px 0}
+.measured{padding:0;gap:5px;font-size:13px}
+.measured button{padding:6px 3px;font-size:13px}
+main:has(.roomPicker) .ask{padding:5px 0;font-size:12px}
+main:has(.roomPicker) #actions{padding-top:5px}
+}
+@media(max-height:640px){
+.roomPicker>small,#view:has(.roomPicker) .eyebrow{display:none}
+.roomGrid label{min-height:29px;font-size:13px}
+.roomGrid{margin:3px 0}
+.roomPicker>b{display:none}
+main:has(.roomPicker){padding:5px 9px}
+}
+</style><style>
+@media(min-width:930px){.roomGrid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px}.roomGrid label{font-size:14px;gap:6px}}
+@media(max-height:815px) and (min-width:761px){main:has(.roomPicker){padding:10px 16px}#view:has(.roomPicker){gap:5px;padding:5px 0}.roomGrid label{min-height:32px}}
+@media(max-height:660px),(max-width:355px){.roomPicker~small{display:none}.roomPicker .roomLinks{gap:4px}.roomLinks #addArea{font-size:13px;padding:8px}.roomLinks .quiet{font-size:12px;padding:4px}.measured b{max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+</style></head><body>
 <div class="home"><img src="https://www.appolocleaningservices.co.uk/ads/oxford/assets/appolo/appolo-skyline-logo.png" alt="Appolo Cleaning Services"><h1>Get an instant carpet cleaning estimate using your measurements</h1><button class="primary" onclick="openStudio()">Open my estimate</button><p class="visit"><strong>Based in Oxford?</strong> We’re happy to pop round, measure your rooms and give you a price. <a href="tel:07936838502">Call to arrange a home visit</a></p><div class="direct"><strong>Prefer to talk or send photos?</strong><a class="chatNow" href="https://wa.me/447936838502?text=Hi%20Appolo%2C%20could%20you%20help%20me%20with%20a%20carpet%20cleaning%20quote%3F" target="_blank" rel="noopener">WhatsApp</a><a href="tel:07936838502">Call 07936 838502</a><small>Attach photos in WhatsApp.</small></div><a href="./index.html?v=12">Back to cleaning options</a><button style="background:none;border:none;text-decoration:underline;font-size:14px;padding:2px" onclick="openComparison()">Compare carpet cleaning methods</button></div>
 <dialog id="studio" aria-labelledby="title"><aside><div><strong>Carpet cleaning in Oxford</strong>Instant estimates only<br>£80 minimum · No obligation</div></aside><main><header><img src="https://www.appolocleaningservices.co.uk/ads/oxford/assets/appolo/appolo-skyline-logo.png" alt="Appolo Cleaning Services"><span id="progress"></span><button id="compareButton" onclick="openComparison()">Compare cleans</button><button aria-label="Close estimate" onclick="$('studio').close()">×</button></header><progress id="bar" max="5"></progress><section class="stack" id="view"></section><footer id="actions"></footer><a class="ask" href="https://wa.me/447936838502?text=Hi%20Appolo%2C%20could%20you%20help%20me%20with%20my%20carpet%20cleaning%20estimate%3F" target="_blank" rel="noopener">Unsure about anything? Message us on WhatsApp</a></main><div id="slides" role="region" aria-label="Compare carpet cleans" aria-roledescription="carousel">
 <header><button class="backQuote" onclick="returnToQuote()">← Back to estimate</button><span id="slideCount"></span></header>
@@ -245,7 +273,7 @@ const sumArea=()=>areas.reduce((sum,r)=>sum+r.area,0);
 function quote(r){const area=areas.reduce((sum,item)=>sum+Math.round((item.area*r+Number.EPSILON)*100)/100,0), steps=countSteps()*3,subtotal=area+steps;return {area,steps,subtotal,total:Math.max(80,subtotal),adjust:Math.max(0,80-subtotal)};}
 
 const names={standard:'Standard Clean (Internet Special)',deep:'Professional Deep Clean'};
-const selectRoom=`<select id="room-name" required><option value="">Choose a room</option><option>Lounge</option><option>Living room</option><option>Dining room</option><option>Lounge diner</option><option>Bedroom</option><option>Master bedroom</option><option>Guest bedroom</option><option>Child’s bedroom</option><option>Office</option><option>Study</option><option>Kitchen</option><option>Bathroom</option><option>Hallway</option><option>Landing</option><option>Entrance hall</option><option>Conservatory</option><option>Playroom</option><option>Nursery</option><option>Utility room</option><option>Dressing room</option><option>Snug</option><option>Reception room</option><option>Meeting room</option><option>Other room</option></select>`;
+const selectRoom=`<select id="room-name" required><option value="">Choose a room</option><option>Lounge</option><option>Living room</option><option>Dining room</option><option>Lounge diner</option><option>Bedroom</option><option>Box room</option><option>Master bedroom</option><option>Guest bedroom</option><option>Child’s bedroom</option><option>Office</option><option>Study</option><option>Kitchen</option><option>Bathroom</option><option>Carpeted toilet</option><option>Hallway</option><option>Landing</option><option>Entrance hall</option><option>Conservatory</option><option>Playroom</option><option>Nursery</option><option>Utility room</option><option>Dressing room</option><option>Snug</option><option>Reception room</option><option>Meeting room</option><option>Other room</option></select>`;
 
 function make(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
 const button=(label,fn,cls='')=>'<button class="'+cls+'" onclick="'+fn+'">'+label+'</button>';
@@ -259,7 +287,7 @@ function screen(n,title,html,back,next,fn,tag=''){
  $('actions').innerHTML=(back?button('← Back',to(back),'quiet'):'')+(next?button(next,fn,'primary'):'');
  $('studio').scrollTop=0;$('title').focus({preventScroll:true});
 }
-function edit(i){index=i;draft={...areas[i]};mode=draft.mode||'metres';show('room')}
+function edit(i){pickedArea='';index=i;draft={...areas[i]};mode=draft.mode||'metres';show('room')}
 function move(i){index=i;show('areas')}
 function removeRoom(){areas.splice(index,1);move(Math.max(0,index-1))}
 function pager(i,len,fn){return len<2?'':'<div class="row">'+button('‹ Prev',fn+'('+((i+len-1)%len)+')','quiet')+'<center>'+(i+1)+' / '+len+'</center>'+button('Next ›',fn+'('+((i+1)%len)+')','quiet')+'</div>'}
@@ -280,14 +308,22 @@ function way(walk){
 }
 function carpetName(room){
  const label=room.name==='Other room'&&room.custom?room.custom:room.name;
- return /\bcarpet$/i.test(label)?label:label+' carpet'
+ return label==='Carpeted toilet'||/\bcarpet$/i.test(label)?label:label+' carpet'
 }
 function plainRoom(text){return text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function roomSummary(){return areas.map(r=>plainRoom(carpetName(r))).join(', ')}
 function goMeasure(m){if(!$('room-name').reportValidity())return;draft.name=$('room-name').value;draft.custom=draft.name==='Other room'?$('customRoom').value.trim():'';if(m!==mode){draft.length=draft.width=''}mode=m;show('measure')}
 function save(){if(!$('dimensions').reportValidity())return;const r=measure();if(!r)return;areas[index]={...r,name:draft.name,custom:draft.custom};pickedArea='';show('areas')}
-function setSteps(s){$('stairs').value=Math.max(0,Math.min(250,Math.trunc(Number($('stairs').value)||0)+s))}
-function compare(){if(!$('stairs').reportValidity())return;steps=Number($('stairs').value);if(!areas.length&&!steps){$('error').textContent='Add a room or at least one stair.';return}show('prices')}
+function setSteps(s){$('stairs').value=Math.max(1,Math.min(250,Math.trunc(Number($('stairs').value)||0)+s))}
+function saveStairs(){
+ if(!$('stairs').reportValidity())return;
+ steps=Number($('stairs').value);pickedArea='';index=areas.length;show('areas')
+}
+function compare(){
+ if(pickedArea){openArea();return}
+ if(!areas.length&&!steps){$('error').textContent='Choose a room or stairs to continue.';return}
+ show('prices')
+}
 function showLine(i){line=i;show('lines')}
 function field(id,label,type='text'){return '<label>'+label+'<input type="'+type+'" id="quote-'+id+'" maxlength="160"></label>'}
 const extraItems=['Rugs','Sofas','Chairs','Other upholstery'], issues=['Spots or stains','Spills','Dog urine','Other pet accidents'];
@@ -359,24 +395,29 @@ function cleanScreen(){
  back.id='backStart';back.textContent='← Back';back.onclick=()=>$('studio').close();
  $('actions').prepend(back,help);
 }
-const commonRooms=['Lounge','Bedroom','Dining room','Hallway','Landing','Office','Other room'];
+const commonRooms=['Lounge','Lounge diner','Bedroom','Box room','Dining room','Office','Hallway','Landing','Stairs','Carpeted toilet','Kitchen','Other room'];
 let pickedArea='';
 function chooseArea(name){
  pickedArea=name;
  const add=$('addArea');
- $('actions').lastElementChild.disabled=!!name;
+ $('error').textContent='';
  $('clearPick').hidden=!name;
- add.textContent=name?'＋ Measure '+name.toLowerCase():'＋ Add a room or area';
+ add.textContent=name==='Stairs'?(steps?'Edit stair count':'＋ Count stairs'):name?'＋ Measure '+name.toLowerCase():'＋ Add a room or area';
 }
 function openArea(){
- index=areas.length;draft={name:pickedArea};mode='metres';show('room')
+ if(pickedArea==='Stairs'){show('stairs');return}
+ index=areas.length;draft={name:pickedArea};pickedArea='';mode='metres';show('room')
 }
+function roomPage(page){index=page*2;areaList()}
 function areaList(){
- const list=areas.map((a,i)=>'<div class="measured"><b>'+plainRoom(carpetName(a))+'</b><span>'+units(a.area)+' m²</span>'+button('Edit','edit('+i+')','quiet')+button('Remove','index='+i+';removeRoom()','quiet')+'</div>').join('');
+ const rows=areas.map((a,i)=>'<div class="measured"><b>'+plainRoom(carpetName(a))+'</b><span>'+units(a.area)+' m²</span>'+button('Edit','edit('+i+')','quiet')+button('Remove','index='+i+';removeRoom()','quiet')+'</div>');
+ if(steps)rows.push('<div class="measured"><b>Stairs</b><span>'+steps+' × £3</span>'+button('Edit',to('stairs'),'quiet')+button('Remove','steps=0;pickedArea=String();areaList()','quiet')+'</div>');
+ const page=Math.min(Math.floor(index/2),Math.max(0,Math.ceil(rows.length/2)-1));
+ const list=rows.slice(page*2,page*2+2).join('')+pager(page,Math.ceil(rows.length/2),'roomPage');
  const choices=commonRooms.map(n=>'<label><input type="radio" name="areaPick" value="'+n+'" '+(pickedArea===n?'checked':'')+' onchange="chooseArea(this.value)">'+n+'</label>').join('');
  screen(3,'What would you like cleaned?',(list?'<div class="measuredList">'+list+'</div>':'')+
- '<div class="roomPicker"><b>'+(list?'Add another room':'Rooms and areas')+'</b><small>Tick a room, then select Measure. Use the full list for other areas.</small><div class="roomGrid" role="radiogroup" aria-label="Room to add">'+choices+'</div><div class="roomLinks"><button id="addArea" onclick="openArea()">＋ Add a room or area</button>'+button('Full room list',"chooseArea('');openArea()",'quiet')+'<button id="clearPick" class="quiet" onclick="pickedArea=String();areaList()">Clear</button>'+'</div></div>'+
- (list?'<small>'+roomSummary()+' · '+units(sumArea())+' m² · '+steps+' stairs</small>':'<small>Only cleaning stairs? Go straight to Stairs &amp; prices.</small>'),'guide','Stairs & prices →',to('stairs'),names[method]);
+ '<div class="roomPicker"><b>'+(list?'Add another room':'Rooms and areas')+'</b><small>Choose a room to measure or count your stairs.</small><div class="roomGrid" role="radiogroup" aria-label="Room to add">'+choices+'</div><div class="roomLinks"><button id="addArea" onclick="openArea()">＋ Add a room or area</button>'+button('Full room list',"chooseArea('');openArea()",'quiet')+'<button id="clearPick" class="quiet" onclick="pickedArea=String();areaList()">Clear</button>'+'</div></div>'+
+ (list?'<small>'+areas.length+' room'+(areas.length===1?'':'s')+' · '+units(sumArea())+' m²'+(steps?' · '+steps+' stairs':'')+'</small>':''),'guide','Continue →','compare()',names[method]);
  chooseArea(pickedArea)
 }
 function show(s){
@@ -386,13 +427,13 @@ function show(s){
  if(s==='start')cleanScreen();
  if(s==='guide')screen(2,names[method],'<p class="'+(deep?'':'budgetNote')+'">'+(deep?'For the best result, we recommend our most thorough clean.':'This is the service commonly advertised as the budget clean all over the internet.')+'</p><div class="panel"><b>£'+rate()+' per m² · £3 per stair</b><small>£80 minimum for either clean</small></div><ul class="guideList">'+(deep?deepList:'<li>We professionally pre-vacuum your carpets.</li><li>We use an in-tank detergent rinse and extract with the wand.</li><li>No separate pre-spray, machine brushing or fresh-water rinse.</li>')+'</ul>'+button(deep?'See Standard Clean instead':'See Professional Deep Clean instead',"choose('"+(deep?'standard':'deep')+"')",'quiet'),'start','Use this clean →',to('areas'),deep?'Recommended for a deep clean':'Lowest rate per square metre');
  if(s==='areas')areaList();
- if(s==='room'){screen(3,'Which area?', '<label>Room or area'+selectRoom+'</label><label id="customWrap" hidden>Room name (optional)<input maxlength="50" id="customRoom" placeholder="For example, garden room"></label><strong>How would you like to measure it?</strong><div class="ways">'+way(false)+way(true)+'</div>'+card('Unsure how to measure?','We also offer fixed pricing. Send us your room list and we’ll get back to you with a price.',"show('fixed')"),'areas');$('room-name').value=draft.name||'';$('customRoom').value=draft.custom||'';$('room-name').onchange=()=>{$('customWrap').hidden=$('room-name').value!=='Other room'};$('room-name').onchange()}
+ if(s==='room'){screen(3,'Which area?', '<label>Room or area'+selectRoom+'</label><label id="customWrap" hidden>Room name (optional)<input maxlength="50" id="customRoom" placeholder="For example, garden room"></label><strong>How would you like to measure it?</strong><div class="ways">'+way(false)+way(true)+'</div>'+card('Unsure how to measure?','We also offer fixed pricing. Send us your room list and we’ll get back to you with a price.',"show('fixed')"),'areas');if(!r)$('room-name').add(new Option('Stairs','Stairs'),1);$('room-name').value=draft.name||'';$('customRoom').value=draft.custom||'';$('room-name').onchange=()=>{if($('room-name').value==='Stairs'){pickedArea='Stairs';show('stairs');return}$('customWrap').hidden=$('room-name').value!=='Other room'};$('room-name').onchange()}
  if(s==='measure'){
  const walk=mode==='steps';
  screen(3,plainRoom(carpetName(draft)),'<form id="dimensions" class="stack" onsubmit="event.preventDefault();save()"><input hidden name="measure" type="radio" checked value="'+mode+'"><div class="row">'+['length','width'].map(k=>'<label>'+k[0].toUpperCase()+k.slice(1)+' ('+(walk?'steps':'m')+')<input id="room-'+k+'" type="number" required min="'+(walk?'1':'.01')+'" max="'+(walk?250:100)+'" step="'+(walk?1:'any')+'" inputmode="'+(walk?'numeric':'decimal')+'"></label>').join('')+'</div><label '+(walk?'':'hidden')+'>One walking step (metres)<input id="stride" type="number" required min=".25" max="1.5" step=".01" inputmode="decimal"></label><div id="room-area" class="panel"></div></form>','room',r?'Save changes':'Add this area →','save()');
  for(const k of ['length','width','stride']){const el=$(k==='stride'?k:'room-'+k);el.value=draft[k]||(k==='stride' ? 0.6 :'');el.oninput=()=>{draft[k]=el.value;previewArea()}}previewArea()}
- if(s==='stairs'){screen(3,'Any carpeted stairs?','<p>Count each stair once. Leave this at zero if you have none.</p><div class="row">'+button('−','setSteps(-1)')+'<input aria-label="Number of stairs" id="stairs" type="number" min="0" max="250" step="1" inputmode="numeric" value="'+steps+'">'+button('+','setSteps(1)')+'</div><small>£3 per stair for either clean</small>','areas','Compare prices →','compare()')}
- if(s==='prices')screen(4,'Compare your estimates','<p>'+(areas.length?roomSummary()+' · ':'')+units(sumArea())+' m² · '+steps+' stairs · £80 minimum</p><div class="pair stack">'+['standard','deep'].map(m=>card(money(quote(m==='deep'?4:3).total)+(method===m?' ✓':''),names[m]+' · £'+(m==='deep'?4:3)+'/m²',"method='"+m+"';show('prices')",method===m)).join('')+'</div><small>'+(same?'Both cost the same. Choose the deep clean for the most thorough result.':'Select either price to change your clean.')+'</small>','stairs','Continue with '+(deep?'Deep':'Standard')+' →',to('extras'));
+ if(s==='stairs'){pickedArea='';screen(3,'How many carpeted stairs?','<p>Count each stair once. Enter the total for all flights.</p><div class="row">'+button('−','setSteps(-1)')+'<input aria-label="Number of stairs" id="stairs" type="number" required min="1" max="250" step="1" inputmode="numeric" placeholder="0" value="'+(steps||'')+'">'+button('+','setSteps(1)')+'</div><small>£3 per stair for either clean</small>','areas',steps?'Save changes':'Add stairs →','saveStairs()')}
+ if(s==='prices')screen(4,'Compare your estimates','<p>'+(areas.length?roomSummary()+' · '+units(sumArea())+' m² · ':'')+(steps?steps+' stairs · ':'')+'£80 minimum</p><div class="pair stack">'+['standard','deep'].map(m=>card(money(quote(m==='deep'?4:3).total)+(method===m?' ✓':''),names[m]+' · £'+(m==='deep'?4:3)+'/m²',"method='"+m+"';show('prices')",method===m)).join('')+'</div><small>'+(same?'Both cost the same. Choose the deep clean for the most thorough result.':'Select either price to change your clean.')+'</small>','areas','Continue with '+(deep?'Deep':'Standard')+' →',to('extras'));
  if(s==='extras')extrasScreen();if(s==='other')otherScreen();
  if(s==='result'){screen(5,'Your estimate','<div class="receipt" id="receipt" tabindex="-1"></div>'+photoHelp()+'<div class="quoteFaq"><h2>Comparing quotes?</h2><button onclick="openComparison()">Compare methods and equipment →</button><details><summary>Another company quoted a “from” price. Is yours fixed?</summary><p>A “from” price tells you where prices start. Your estimate uses your measurements, the clean you chose and any carpeted stairs. Our minimum charge is £80. We’ll agree the final price and what’s included with you by phone or in writing before you book. That price is then fixed and guaranteed. For a fixed quote without measuring, choose “Unsure how to measure?” and send us your room list.</p></details><details><summary>What should I look for in reviews?</summary><p><strong>Thousands of reviews? Check for red flags.</strong></p><p>Open the company’s Google reviews. Tap “Most relevant” or the sort icon beside it, then choose “Lowest” or “Lowest rating” if available.</p><p>Read those reviews carefully. Do several customers say they were quoted one price over the phone and asked to pay considerably more when the cleaner arrived? That’s a red flag.</p><p>Read the replies too. If several customers raise the same concern and each gets what looks like a copy-and-paste reply denying any record of their booking, that’s another warning sign.</p><p><strong>Our price guarantee</strong> — Once we agree the final price by phone or in writing, we won’t increase it on arrival for the agreed work.</p></details></div><div class="sendBox"><h2>What would you like us to do?</h2><div class="sendChoices"><label><input type="radio" name="requestType" id="reviewChoice">Review my estimate and send me a fixed quote</label><label><input type="radio" name="requestType" id="bookChoice">I’d like to book. Please contact me to arrange a date.</label></div><a id="emailAppolo">Email my estimate to Appolo →</a><small>Press Send in your email app. We’ll confirm the price and any booking with you.</small><details><summary>Email app didn’t open?</summary><small>Copy the message below and email it to info@appolocleaningservices.co.uk.</small><textarea id="copyRequest" aria-label="Estimate request" rows="5" readonly onclick="this.select()"></textarea></details></div><div class="slimTools"><a id="whatsapp" target="_blank" rel="noopener">WhatsApp</a>'+button('Print / Save PDF','window.print()','quiet')+button('Edit details',to('details'),'quiet')+button('Edit rooms',to('areas'),'quiet')+button('Edit extras',to('extras'),'quiet')+'</div>'+ownerNote+'<div class="finalHelp">'+finalHelp+'</div>','other');renderQuotation();const copy=$('paper').cloneNode(true);copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));$('title').hidden=true;$('receipt').append(copy);$('receipt').focus({preventScroll:true})}
  if(s==='lines'){const lines=Array.from($('paper-lines').rows);screen(5,'Price breakdown','<div class="panel stack">'+Array.from(lines[line].cells).map(c=>'<b>'+plainRoom(c.textContent)+'</b>').join('')+pager(line,lines.length,'showLine')+'</div><b>Estimated total '+money(q.total)+'</b>','result','Edit areas',to('areas'))}
