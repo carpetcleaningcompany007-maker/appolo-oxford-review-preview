@@ -255,7 +255,18 @@ main:has(.roomPicker){padding:5px 9px}
 </style><style>
 .sheet .reviewNote{margin:0 0 16px;line-height:1.5;overflow-wrap:anywhere;break-inside:avoid}
 .sheet .reviewNote a{color:#075da9;text-underline-offset:3px;font-weight:500}
-@media print{.sheet .reviewNote a{color:inherit;text-decoration:none}}</style></head><body>
+@media print{.sheet .reviewNote a{color:inherit;text-decoration:none}}</style><style>
+#treatmentStatus{font-weight:700;color:#075da9}
+#treatmentStatus[hidden]{display:none}
+#stainDetails{display:block;font:inherit;border:1px solid #adc5d6;border-radius:10px;margin-top:5px;width:100%;padding:9px}
+#view:has(#treatmentList) #treatmentList{color:#075da9}
+#view:has(#treatmentStatus) small:empty{display:none}
+@media(max-height:710px){main:has(#treatmentStatus,#treatmentList){padding:8px 12px}#view:has(#treatmentStatus,#treatmentList){gap:6px;padding:5px 0}#view:has(#treatmentStatus) .eyebrow{display:none}#view:has(#treatmentStatus) h1{font-size:21px}#view:has(#treatmentStatus) .ticks{gap:4px}#view:has(#treatmentStatus) .ticks label{padding:6px 4px}#view:has(#treatmentStatus) legend{margin-bottom:3px}main:has(#treatmentStatus,#treatmentList) #actions{padding-top:5px}}
+</style><style>@media(max-height:620px){
+#view:has(#treatmentStatus) #explain{height:42px}
+main:has(#treatmentStatus) .ask{font-size:0;padding:3px 0}
+main:has(#treatmentStatus) .ask:after{content:'Need help? WhatsApp us';font-size:12px}
+}</style></head><body>
 <div class="home"><img src="https://www.appolocleaningservices.co.uk/ads/oxford/assets/appolo/appolo-skyline-logo.png" alt="Appolo Cleaning Services"><h1>Get an instant carpet cleaning estimate using your measurements</h1><button class="primary" onclick="openStudio()">Open my estimate</button><p class="visit"><strong>Based in Oxford?</strong> We’re happy to pop round, measure your rooms and give you a price. <a href="tel:07936838502">Call to arrange a home visit</a></p><div class="direct"><strong>Prefer to talk or send photos?</strong><a class="chatNow" href="https://wa.me/447936838502?text=Hi%20Appolo%2C%20could%20you%20help%20me%20with%20a%20carpet%20cleaning%20quote%3F" target="_blank" rel="noopener">WhatsApp</a><a href="tel:07936838502">Call 07936 838502</a><small>Attach photos in WhatsApp.</small></div><a href="./index.html?v=12">Back to cleaning options</a><button style="background:none;border:none;text-decoration:underline;font-size:14px;padding:2px" onclick="openComparison()">Compare carpet cleaning methods</button></div>
 <dialog id="studio" aria-labelledby="title"><aside><div><strong>Carpet cleaning in Oxford</strong>Instant estimates only<br>£80 minimum · No obligation</div></aside><main><header><img src="https://www.appolocleaningservices.co.uk/ads/oxford/assets/appolo/appolo-skyline-logo.png" alt="Appolo Cleaning Services"><span id="progress"></span><button id="compareButton" onclick="openComparison()">Compare cleans</button><button aria-label="Close estimate" onclick="$('studio').close()">×</button></header><progress id="bar" max="5"></progress><section class="stack" id="view"></section><footer id="actions"></footer><a class="ask" href="https://wa.me/447936838502?text=Hi%20Appolo%2C%20could%20you%20help%20me%20with%20my%20carpet%20cleaning%20estimate%3F" target="_blank" rel="noopener">Unsure about anything? Message us on WhatsApp</a></main><div id="slides" role="region" aria-label="Compare carpet cleans" aria-roledescription="carousel">
 <header><button class="backQuote" onclick="returnToQuote()">← Back to estimate</button><span id="slideCount"></span></header>
@@ -331,28 +342,50 @@ function showLine(i){line=i;show('lines')}
 function field(id,label,type='text'){return '<label>'+label+'<input type="'+type+'" id="quote-'+id+'" maxlength="160"></label>'}
 const extraItems=['Rugs','Sofas','Chairs','Other upholstery'], issues=['Spots or stains','Spills','Dog urine','Other pet accidents'];
 const requested=new Set();
-let spotCount='', description='', otherText='', otherChoice=null;
+let stainDetails='',spotCount='', description='', otherText='', otherChoice=null;
 function selections(list){return list.filter(x=>requested.has(x)).join(', ')}
+function treatmentName(){
+ const marks=requested.has('Spots or stains')||requested.has('Spills');
+ const pets=requested.has('Dog urine')||requested.has('Other pet accidents');
+ return marks&&pets?'Stain removal & pet treatment':pets?'Pet accident treatment':marks?'Stain removal':''
+}
 function extraSummary(){
  const items=selections(extraItems), stains=selections(issues);
- return [items?'Please quote separately for '+items:'',stains?'Carpet concerns: '+stains:'',stains&&spotCount?'Affected spots or areas: '+spotCount:'',description.trim(),otherChoice?'Please also quote for: '+(otherText.trim()||'another item (details to follow)'):''].filter(Boolean).join('\n')
+ return [items?'Please quote separately for '+items:'',stains?treatmentName()+': '+stains:'',stains?stainDetails.trim():'',description.trim(),otherChoice?'Please also quote for: '+(otherText.trim()||'another item (details to follow)'):''].filter(Boolean).join('\n')
 }
 function extrasScreen(){
  const group=(title,list)=>'<fieldset><legend>'+title+'</legend><div class="ticks">'+list.map(x=>'<label><input type="checkbox" value="'+x+'" '+(requested.has(x)?'checked':'')+'>'+x+'</label>').join('')+'</div></fieldset>';
- screen(4,'Anything else you’d like to add?',group('Would you like a separate quote for any of these?',extraItems)+group('Any stains, spills or pet accidents?',issues)+
- '<label id="countWrap">How many spots or affected areas? (optional)<input id="spots" type="number" inputmode="numeric" min="1" step="1" placeholder="An estimate is fine"></label>'+
- '<label>Short description (optional)<textarea id="explain" rows="2" maxlength="450" placeholder="For example, a two-seater sofa and two coffee stains in the lounge"></textarea></label><small>Leave blank to continue with just your carpet estimate.</small>','prices','Continue →','finishExtras()','Optional');
- function refresh(){ $('countWrap').hidden=!selections(issues) }
- $('spots').value=spotCount;$('spots').oninput=e=>spotCount=e.target.value;
+ screen(4,'Anything to add?',group('Extras priced separately',extraItems)+group('Stain removal & pet treatment',issues)+
+ '<small id="treatmentStatus" role="status"></small>'+
+ '<label>Other details (optional)<textarea id="explain" rows="2" maxlength="450" placeholder="For example, a two-seater sofa"></textarea></label>','prices','Continue →','finishExtras()','Optional');
+ function refresh(){
+  const name=treatmentName();
+  $('treatmentStatus').hidden=!name;
+  $('treatmentStatus').textContent=name?name+' added.':'';
+  $('actions').lastElementChild.textContent=name?'Treatment details →':'Continue →'
+ }
  $('explain').value=description;$('explain').oninput=e=>description=e.target.value;
  document.querySelectorAll('.ticks input').forEach(el=>el.onchange=()=>{if(el.checked)requested.add(el.value);else requested.delete(el.value);refresh()});
  refresh()
 }
-function finishExtras(){if(selections(issues)&&!$('spots').reportValidity())return;show('other')}
+function finishExtras(){
+ if(!treatmentName()){spotCount='';stainDetails=''}
+ show(treatmentName()?'treatment':'other')
+}
+function treatmentScreen(){
+ screen(4,treatmentName(),'<strong id="treatmentList"></strong>'+
+ '<label>How many spots or affected areas? (optional)<input id="spots" type="number" inputmode="numeric" min="1" step="1" placeholder="An estimate is fine"></label>'+
+ '<label>What happened and where? (optional)<textarea id="stainDetails" rows="2" maxlength="350" placeholder="For example, coffee on the lounge carpet"></textarea></label>'+
+ '<p>Treatment may be included in your clean. We’ll confirm any extra cost with you first.</p><small>You can send photos with your estimate.</small>','extras','Continue →','finishTreatment()','Added to your estimate');
+ $('treatmentList').textContent=selections(issues);
+ $('spots').value=spotCount;$('spots').oninput=e=>spotCount=e.target.value;
+ $('stainDetails').value=stainDetails;$('stainDetails').oninput=e=>stainDetails=e.target.value
+}
+function finishTreatment(){if($('spots').reportValidity())show('other')}
 function otherScreen(){
  screen(4,'Is there anything else you’d like us to price that isn’t listed on this form?',
  '<div class="row">'+button('Yes','chooseOther(true)',otherChoice===true?'chosen':'')+button('No','chooseOther(false)',otherChoice===false?'chosen':'')+'</div>'+
- (otherChoice?'<label>What would you like us to price?<textarea id="otherText" rows="3" maxlength="350" placeholder="For example, two footstools. You can send photos next."></textarea></label><small>We’ll quote separately after reviewing the details.</small>':''),'extras',otherChoice?'See my estimate →':'','finishOther()','One last question');
+ (otherChoice?'<label>What would you like us to price?<textarea id="otherText" rows="3" maxlength="350" placeholder="For example, two footstools. You can send photos next."></textarea></label><small>We’ll quote separately after reviewing the details.</small>':''),treatmentName()?'treatment':'extras',otherChoice?'See my estimate →':'','finishOther()','One last question');
  if(otherChoice){$('otherText').value=otherText;$('otherText').oninput=e=>otherText=e.target.value}
 }
 function finishOther(){
@@ -363,12 +396,19 @@ function chooseOther(yes){otherChoice=yes;if(!yes){show('result');return}otherSc
 function renderExtras(){
  const el=$('paper-note'), items=[selections(extraItems),otherChoice?otherText.trim():''].filter(Boolean).join(', ');
  const concerns=selections(issues);
- const summary=[items,concerns,concerns&&spotCount?spotCount+' affected areas':'',description.trim()].filter(Boolean).join(' · ');
+ const info=concerns?[treatmentName(),concerns,spotCount?spotCount+(spotCount==='1'?' area':' areas'):'',stainDetails.trim()].filter(Boolean).join(' · '):'';
+ const summary=[items,info,description.trim()].filter(Boolean).join(' · ');
  const notes=(details['quote-note']||'').trim();
  el.replaceChildren();
  el.hidden=!summary&&!notes;
  if(summary){
-  el.append(make('strong',(items?'Priced separately · ':'For review · ')+summary),document.createElement('br'));
+  if(items)el.append(make('strong','Priced separately · '+items),document.createElement('br'));
+  if(concerns){
+   el.append(make('strong',concerns),document.createElement('br'));
+   if(stainDetails.trim())el.append(stainDetails.trim(),document.createElement('br'));
+   el.append('Treatment may be included. We’ll confirm any extra cost first.',document.createElement('br'))
+  }
+  if(description.trim())el.append(description.trim(),document.createElement('br'));
   const link=make('a','send us photos or a short description');
   link.href='https://wa.me/447936838502?text='+encodeURIComponent('Hi Felix, could you please advise on the price for the following?\\n'+summary);
   link.target='_blank';link.rel='noopener';
@@ -450,7 +490,7 @@ function show(s){
  for(const k of ['length','width','stride']){const el=$(k==='stride'?k:'room-'+k);el.value=draft[k]||(k==='stride' ? 0.6 :'');el.oninput=()=>{draft[k]=el.value;previewArea()}}previewArea()}
  if(s==='stairs'){pickedArea='';screen(3,'How many carpeted stairs?','<p>Count each stair once. Enter the total for all flights.</p><div class="row">'+button('−','setSteps(-1)')+'<input aria-label="Number of stairs" id="stairs" type="number" required min="1" max="250" step="1" inputmode="numeric" placeholder="0" value="'+(steps||'')+'">'+button('+','setSteps(1)')+'</div><small>£3 per stair for either clean</small>','areas',steps?'Save changes':'Add stairs →','saveStairs()')}
  if(s==='prices')screen(4,'Compare your estimates','<p>'+(areas.length?roomSummary()+' · '+units(sumArea())+' m² · ':'')+(steps?steps+' stairs · ':'')+'£80 minimum</p><div class="pair stack">'+['standard','deep'].map(m=>card(money(quote(m==='deep'?4:3).total)+(method===m?' ✓':''),names[m]+' · £'+(m==='deep'?4:3)+'/m²',"method='"+m+"';show('prices')",method===m)).join('')+'</div><small>'+(same?'Both cost the same. Choose the deep clean for the most thorough result.':'Select either price to change your clean.')+'</small>','areas','Continue with '+(deep?'Deep':'Standard')+' →',to('extras'));
- if(s==='extras')extrasScreen();if(s==='other')otherScreen();
+ if(s==='extras')extrasScreen();if(s==='treatment')treatmentScreen();if(s==='other')otherScreen();
  if(s==='result'){screen(5,'Your estimate','<div class="receipt" id="receipt" tabindex="-1"></div>'+'<div class="quoteFaq"><h2>Comparing quotes?</h2><button onclick="openComparison()">Compare methods and equipment →</button><details><summary>Another company quoted a “from” price. Is yours fixed?</summary><p>A “from” price tells you where prices start. Your estimate uses your measurements, the clean you chose and any carpeted stairs. Our minimum charge is £80. We’ll agree the final price and what’s included with you by phone or in writing before you book. That price is then fixed and guaranteed. For a fixed quote without measuring, choose “Unsure how to measure?” and send us your room list.</p></details><details><summary>What should I look for in reviews?</summary><p><strong>Thousands of reviews? Check for red flags.</strong></p><p>Open the company’s Google reviews. Tap “Most relevant” or the sort icon beside it, then choose “Lowest” or “Lowest rating” if available.</p><p>Read those reviews carefully. Do several customers say they were quoted one price over the phone and asked to pay considerably more when the cleaner arrived? That’s a red flag.</p><p>Read the replies too. If several customers raise the same concern and each gets what looks like a copy-and-paste reply denying any record of their booking, that’s another warning sign.</p><p><strong>Our price guarantee</strong> — Once we agree the final price by phone or in writing, we won’t increase it on arrival for the agreed work.</p></details></div><div class="sendBox"><h2>What would you like us to do?</h2><div class="sendChoices"><label><input type="radio" name="requestType" id="reviewChoice">Review my estimate and send me a fixed quote</label><label><input type="radio" name="requestType" id="bookChoice">I’d like to book. Please contact me to arrange a date.</label></div><a id="emailAppolo">Email Appolo →</a><small>Press Send in your email app. We’ll confirm the price and any booking with you.</small><details><summary>Email app didn’t open?</summary><small>Copy the message below and email it to info@appolocleaningservices.co.uk.</small><textarea id="copyRequest" aria-label="Estimate request" rows="5" readonly onclick="this.select()"></textarea></details></div><div class="slimTools"><a id="whatsapp" target="_blank" rel="noopener">WhatsApp</a>'+(extraSummary()?'<a id="textQuote">Text</a>':'')+button('Print / Save PDF','window.print()','quiet')+button('Edit details',to('details'),'quiet')+button('Edit rooms',to('areas'),'quiet')+button('Edit extras',to('extras'),'quiet')+'</div>'+ownerNote+'<div class="finalHelp">'+finalHelp+'</div>','other');renderQuotation();const copy=$('paper').cloneNode(true);copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));$('title').hidden=true;$('receipt').append(copy);$('receipt').focus({preventScroll:true})}
  if(s==='lines'){const lines=Array.from($('paper-lines').rows);screen(5,'Price breakdown','<div class="panel stack">'+Array.from(lines[line].cells).map(c=>'<b>'+plainRoom(c.textContent)+'</b>').join('')+pager(line,lines.length,'showLine')+'</div><b>Estimated total '+money(q.total)+'</b>','result','Edit areas',to('areas'))}
  if(s==='details'||s==='contact'){const first=s==='details';screen(5,first?'Personalise your estimate':'Contact details','<small>Optional. Included in your estimate and message drafts.</small><div class="stack pair">'+(first?field('name','Name')+field('address','Property address')+field('postcode','Postcode'):field('email','Email','email')+field('phone','Phone','tel')+field('note','Extra notes'))+'</div>',first?'result':'details',first?'Next →':'Done',to(first?'contact':'result'));document.querySelectorAll('#view input').forEach(el=>{el.value=details[el.id]||'';el.oninput=()=>details[el.id]=el.value})}
@@ -477,7 +517,9 @@ function prepareRequest(body){
  $('reviewChoice').onchange=()=>{requestType='review';update()};
  update()
 }
-function renderQuotation(){if(!method){show('estimate');return;}const q=quote(rate()),title=method==='deep'?'Professional Deep Clean (Recommended)':'Standard Clean (Internet Special)';$('paper-method').textContent=title;$('paper-method-detail').textContent=method==='deep'?'Professional pre-vacuum, specialist solution left to work on stains, counter-rotating brush agitation and professional steam cleaning with our £25,000 truck mount (up to 225°F at the machine).':'Professional pre-vacuum. We use an in-tank detergent rinse and extract with the wand.';$('quote-date').textContent=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(new Date());const detail=[['Prepared for','quote-name'],['Property','quote-address'],['Postcode','quote-postcode'],['Email','quote-email'],['Telephone','quote-phone']].map(([label,id])=>(details[id]||'').trim()?label+': '+(details[id]||'').trim():'').filter(Boolean);$('paper-customer').hidden=!detail.length;$('paper-customer').textContent=detail.join('\n');const t=$('paper-lines');t.replaceChildren();function row(a,b,c){const tr=make('tr');tr.append(make('td',a),make('td',b),make('td',c));t.append(tr);}areas.forEach(r=>row(carpetName(r),units(r.area)+' m² × £'+rate()+'/m²'+(r.mode==='steps'?' (approx.)':''),money(Math.round((r.area*rate()+Number.EPSILON)*100)/100)));if(countSteps())row('Carpeted stairs',countSteps()+' × £3',money(q.steps));if(q.adjust)row('Minimum booking adjustment','£80 minimum',money(q.adjust));$('totalTitle').textContent=extraSummary()?'Carpet estimate':'Estimated total';$('paper-total').textContent=money(q.total);const note=[(details['quote-note']||'').trim(),extraSummary(),extraSummary()?'Please confirm any additional costs before booking.':''].filter(Boolean).join('\n');renderExtras();
+function renderQuotation(){if(!method){show('estimate');return;}const q=quote(rate()),title=method==='deep'?'Professional Deep Clean (Recommended)':'Standard Clean (Internet Special)';$('paper-method').textContent=title;$('paper-method-detail').textContent=method==='deep'?'Professional pre-vacuum, specialist solution left to work on stains, counter-rotating brush agitation and professional steam cleaning with our £25,000 truck mount (up to 225°F at the machine).':'Professional pre-vacuum. We use an in-tank detergent rinse and extract with the wand.';$('quote-date').textContent=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(new Date());const detail=[['Prepared for','quote-name'],['Property','quote-address'],['Postcode','quote-postcode'],['Email','quote-email'],['Telephone','quote-phone']].map(([label,id])=>(details[id]||'').trim()?label+': '+(details[id]||'').trim():'').filter(Boolean);$('paper-customer').hidden=!detail.length;$('paper-customer').textContent=detail.join('\n');const t=$('paper-lines');t.replaceChildren();function row(a,b,c){const tr=make('tr');tr.append(make('td',a),make('td',b),make('td',c));t.append(tr);}areas.forEach(r=>row(carpetName(r),units(r.area)+' m² × £'+rate()+'/m²'+(r.mode==='steps'?' (approx.)':''),money(Math.round((r.area*rate()+Number.EPSILON)*100)/100)));if(countSteps())row('Carpeted stairs',countSteps()+' × £3',money(q.steps));if(q.adjust)row('Minimum booking adjustment','£80 minimum',money(q.adjust));
+ if(treatmentName())row(treatmentName(),spotCount?spotCount+(spotCount==='1'?' area':' areas'):'Requested','To confirm');
+ $('totalTitle').textContent=extraSummary()?'Carpet estimate':'Estimated total';$('paper-total').textContent=money(q.total);const note=[(details['quote-note']||'').trim(),extraSummary(),extraSummary()?'Please confirm any additional costs before booking.':''].filter(Boolean).join('\n');renderExtras();
  const lines=Array.from(t.rows,tr=>Array.from(tr.cells,c=>c.textContent).join(' · '));
  prepareRequest([title,...lines,'Estimated total: '+money(q.total),...detail,note].filter(Boolean).join('\n'));}
 
