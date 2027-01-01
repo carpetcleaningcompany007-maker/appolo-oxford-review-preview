@@ -382,74 +382,89 @@ body:has(#studio[open]){overflow:hidden}
 #studio #view:has(.guideList) .panel{padding:3px 8px}
 }
 .specialNote{font-size:13px!important;line-height:1.35;color:#34475a;padding:9px;background:#eef6fc;border-radius:8px}#studio .cleanOption{padding:9px 12px}#studio .cleanOption .compactSteps{font-size:14px;line-height:1.23}#studio #view:has(.cleanOption){overflow-y:auto;min-height:0}#studio #view:has(.cleanOption) .stack{gap:7px}#studio .pair:has(.choice:nth-child(3)){grid-template-columns:1fr} @media(min-width:761px){#studio .pair:has(.choice:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}} #studio #view:has(.guideList)>p:not(.budgetNote){display:block!important;margin:0;font-size:14px;line-height:1.3}#studio #view:has(.guideList){overflow-y:auto!important;min-height:0}#studio #view:has(.guideList) .specialNote{display:block!important}#studio .cleanOption em.award{display:inline-flex!important;align-items:center;gap:5px;background:#fff3ce;color:#674400;border:1px solid #e2af43;border-radius:999px;padding:4px 9px 4px 6px;margin:3px 0 3px 0;box-shadow:0 1px 3px #6b4c1c22;font:700 11px/1.1 system-ui;letter-spacing:.015em}#studio .cleanOption em.award svg{position:static;transform:none;width:17px;height:20px;flex:none;max-width:none} #studio .cleanOption .recommendMedal{width:61px!important;height:65px!important;max-width:none!important;flex:0 0 auto;filter:drop-shadow(0 2px 2px #78500022);display:inline-block;vertical-align:middle;margin:-5px 0 -5px 5px}#studio .cleanOption .serviceName{display:flex;align-items:center;gap:5px;min-width:0}@media(max-width:600px){#studio .cleanOption .recommendMedal{width:55px!important;height:59px!important;margin:-5px 0 -5px 3px}} #studio .cleanOption:has(input[value="standard"]){border:2px solid #b4774e!important;box-shadow:0 1px 4px #aa795021}#studio .cleanOption:has(input[value="deep"]){border:2px solid #939fae!important;box-shadow:0 1px 4px #75808d21}#studio .cleanOption:has(input[value="sanitise"]){border:2px solid #c99831!important;box-shadow:0 1px 4px #a77a2921}#studio .cleanOption:has(input:checked){box-shadow:0 0 0 2px #0066a9!important;background:#f1f8fd!important}#studio .cleanOption .serviceName{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important}#studio .cleanOption .recommendedText{display:block!important;font:400 12px/1.2 system-ui!important;color:#52616c!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}#studio .cleanOption.sanitiseOffer{grid-template-columns:1fr auto!important;border:2px solid #c99831!important;box-shadow:0 1px 4px #a77a2921;background:#fffef9;cursor:default}#studio .sanitiseOffer .unitRate{font-size:17px!important;color:#7b5818}#studio .sanitiseOffer .offerAction{grid-column:1/-1;justify-self:start;font-size:13px!important;padding:7px 10px;color:#674a19;background:white;border:1px solid #d9c28d}#studio .sanitiseOffer .compactSteps{grid-column:1/-1}#studio .cleanOption ul,#studio .guideList{display:block!important;grid-column:1/-1;list-style:none!important;padding:0!important;margin:4px 0 0!important;font-size:14px!important;line-height:1.32!important}#studio .cleanOption ul li,#studio .guideList li{position:relative;padding-left:20px;margin:0 0 4px}#studio .cleanOption ul li::before,#studio .guideList li::before{content:"✓";position:absolute;left:0;color:#26754b;font-weight:700}#studio .offerText{grid-column:1/-1}#studio .sanitiseOffer .serviceName strong{line-height:1.2}#studio .cleanOption .unitRate{white-space:nowrap} #studio .clensanVideo{grid-column:1/-1;justify-self:start;display:inline-block;color:#075da9;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin:1px 0 4px} #studio .clensanOrganisms{grid-column:1/-1;min-width:0;font-size:13px;color:#243f55}#studio .clensanOrganisms summary{cursor:pointer;font-weight:600;color:#36536b}#studio .clensanOrganisms p{font-size:12px;line-height:1.35;margin:5px 0}#studio .clensanOrganisms ul{margin:6px 0!important} </style>
-<style id="premium-pricing-cards-v2">
-#studio:has(.pricingGrid){background:#f5f7f9}
-#studio[open]:has(.pricingGrid){width:min(1160px,96vw);grid-template-columns:minmax(0,1fr)}
+<style id="premium-pricing-cards-v3">
+#studio:has(.pricingGrid){background:#f4f5f6}
+#studio[open]:has(.pricingGrid){width:min(1170px,96vw);grid-template-columns:minmax(0,1fr)}
 #studio:has(.pricingGrid) aside{display:none}
-#studio main:has(.pricingGrid){padding:24px 30px 20px;min-height:0;background:#f5f7f9}
-#studio #view:has(.pricingGrid){overflow:visible;padding:22px 0 18px;gap:16px;margin:0;min-width:0}
-#studio #view:has(.pricingGrid) h1{font-size:32px;letter-spacing:-.045em;line-height:1.15;color:#142d43}
-#studio #view:has(.pricingGrid) .eyebrow{display:block;font-size:11px;letter-spacing:.1em;color:#5a6c7c}
-#studio .pricingGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+#studio main:has(.pricingGrid){padding:23px 30px 20px;min-height:0;background:#f4f5f6}
+#studio #view:has(.pricingGrid){overflow:visible;padding:22px 0 18px;gap:15px;margin:0;min-width:0}
+#studio #view:has(.pricingGrid) h1{font-size:32px;letter-spacing:-.045em;line-height:1.1;color:#14283b}
+#studio #view:has(.pricingGrid) .eyebrow{display:block;font-size:11px;letter-spacing:.11em;color:#617383}
+#studio .pricingGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:stretch}
 #studio .paidOptions{display:contents}
-#studio .pricingCard{--metal:#967254;--tint:#faf5ef;display:flex!important;flex-direction:column!important;align-items:stretch!important;position:relative;gap:0!important;min-width:0;margin:0;padding:21px 18px 16px!important;border:1px solid var(--metal)!important;border-top:4px solid var(--metal)!important;border-radius:14px!important;background:white!important;box-shadow:0 6px 20px rgba(20,45,67,.06)!important;text-align:left;font-weight:400}
-#studio .pricingCard.tier-deep{--metal:#8998ab;--tint:#f0f4f8;border:1px solid var(--metal)!important;border-top:4px solid var(--metal)!important}
-#studio .pricingCard.tier-sanitise{--metal:#ba933d;--tint:#faf6ea;border:1px solid var(--metal)!important;border-top:4px solid var(--metal)!important}
-#studio .pricingCard.tier-standard{border:1px solid var(--metal)!important;border-top:4px solid var(--metal)!important}
+#studio .pricingCard{--metal:#b1815f;--shine:#e4c4a9;--metalDark:#74523b;--tone:#e7c5aa;display:flex!important;flex-direction:column!important;align-items:stretch!important;position:relative;gap:0!important;min-width:0;margin:0;padding:0!important;border:1px solid var(--metal)!important;border-radius:13px!important;background:#fff!important;box-shadow:0 6px 15px #1a385810!important;text-align:left;font-weight:400;overflow:hidden}
+#studio .pricingCard.tier-deep{--metal:#a2b0c0;--shine:#edf2f6;--metalDark:#586c80;--tone:#d5e2ed;border:1px solid var(--metal)!important}
+#studio .pricingCard.tier-sanitise{--metal:#c6a454;--shine:#f1dfac;--metalDark:#775a22;--tone:#f0d78b;border:1px solid var(--metal)!important}
+#studio .pricingCard.tier-standard{border:1px solid var(--metal)!important}
 #studio .pricingCard:has(input:checked){box-shadow:0 0 0 2px #075da9,0 6px 18px #0b45721c!important;background:#fff!important}
-#studio .pricingCard:has(input):hover{box-shadow:0 0 0 1px #075da9,0 6px 18px #0b45721c!important}
-#studio .cardHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-height:66px}
-#studio .cardTitle{display:flex;flex-direction:column;min-width:0;gap:5px}
-#studio .pricingCard .cardTitle strong{display:block!important;font-size:21px!important;font-weight:760;line-height:1.17;letter-spacing:-.025em;color:#152f44}
-#studio .pricingCard.tier-sanitise .cardTitle strong{font-size:20px!important}
-#studio .pricingCard .recommendedText{font:450 12px/1.35 system-ui!important;color:#566979!important}
-#studio .pricingCard input{flex:none;appearance:none;width:20px!important;height:20px!important;border:1.5px solid #9faeb9!important;background:white;border-radius:50%;margin:2px 0 0!important;padding:0;cursor:pointer;align-self:flex-start}
-#studio .pricingCard input:checked{background:#075da9!important;border-color:#075da9!important}
+#studio .pricingCard .cardHeader{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-content:start;align-items:end;padding:14px 18px 18px;min-height:173px;color:white;background:radial-gradient(ellipse at 16% 0,#29465a 0,transparent 70%),linear-gradient(145deg,#182c3e,#101f30);border-top:4px solid var(--shine)}
+#studio .pricingCard .cardHeader::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,transparent 55%,#fff05a04 55%,#fff2 56%,transparent 67%);opacity:.3}
+#studio .tierSymbol{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid #fff2;background:#ffffff0b;color:var(--tone);margin:0 0 11px;grid-column:1}
+#studio .tierSymbol svg{width:28px;height:28px}
+#studio .cardTitle{display:flex;flex-direction:column;min-width:0;gap:4px;grid-column:1;align-self:end}
+#studio .pricingCard .cardTitle strong{display:block!important;font-size:25px!important;font-weight:730;line-height:1.12;letter-spacing:-.035em;color:white}
+#studio .pricingCard.tier-sanitise .cardTitle strong{font-size:19px!important;line-height:1.2}
+#studio .pricingCard .recommendedText{display:block!important;font:450 11px/1.35 system-ui!important;color:#d7e1e9!important}
+#studio .pricingCard input{position:absolute;top:16px;right:17px;width:20px!important;height:20px!important;appearance:none;border:1.5px solid #b3bfc8!important;background:#ffffff0a;border-radius:50%;margin:0!important;padding:0;cursor:pointer}
+#studio .pricingCard input:checked{background:#2b90d9!important;border-color:#c7e8ff!important}
 #studio .pricingCard input:checked:after{background:white;border-radius:50%;width:8px;height:8px;border:0;transform:none}
-#studio .cardPrice{display:flex;align-items:baseline;gap:6px;margin:8px 0 16px;line-height:1}
-#studio .cardPrice>span{font-size:44px;letter-spacing:-.06em;font-weight:760;color:#142d43;font-variant-numeric:tabular-nums}
-#studio .cardPrice small{font-size:13px!important;color:#607181}
-#studio .pricingCard ul.cardFeatures{display:flex!important;flex-direction:column;gap:13px;list-style:none!important;padding:16px 0 0!important;margin:0 0 18px!important;border-top:1px solid #e4e9ed;font:400 14px/1.44 system-ui!important;color:#30495f}
-#studio .pricingCard ul.cardFeatures li{margin:0!important;padding-left:25px;font-size:14px;line-height:1.42}
-#studio .pricingCard ul.cardFeatures li::before{display:grid;place-items:center;content:"✓";width:17px;height:17px;top:1px;left:0;background:#e8f3eb;color:#176a40;border-radius:50%;font-size:11px;font-weight:750}
-#studio .pricingCard .cardFeatures li b{font-weight:700;color:#19364b;display:block}
-#studio .pricingCard .cardFeatures li span{display:block;color:#53697b;margin-top:2px;font-size:13px;line-height:1.38}
-#studio .upgradeNote{display:flex;align-items:center;gap:7px;color:#344d65;font-size:12px;line-height:1.4;padding:10px 11px;background:#f0f4f8;border-radius:8px;margin:0 0 14px;font-weight:600}
-#studio .upgradeNote svg{width:18px;height:18px;flex:none;color:#627c91}
-#studio .offerLine{display:grid;gap:2px;padding:10px 11px;margin:0 0 14px;background:#faf6ea;border-radius:8px;color:#5a461c;font-size:12px;line-height:1.4}
-#studio .offerLine b{font-weight:750;font-size:13px;color:#5a461c}
-#studio .pricingCard .cardSelect,#studio .pricingCard .offerAction{display:flex;align-items:center;justify-content:center;gap:6px;min-height:45px;width:100%;border-radius:8px;border:1px solid #a6b7c4;background:#fff;color:#1e425e;font-size:14px!important;font-weight:700;text-align:center;padding:11px 10px!important;margin-top:auto!important}
+#studio .cardPrice{display:grid;gap:4px;justify-items:end;align-self:end;grid-column:2;grid-row:2;letter-spacing:0;margin:0;color:white}
+#studio .cardPrice>span{font-size:42px;line-height:.95;letter-spacing:-.055em;font-weight:730;color:var(--tone);font-variant-numeric:tabular-nums}
+#studio .cardPrice small{font-size:12px!important;color:#d8e3ed!important;line-height:1}
+#studio .cardBody{display:flex;flex:1;flex-direction:column;gap:0;min-width:0;padding:17px 18px 15px}
+#studio .bodyLabel{font-size:10px;font-weight:750;color:#63788b;letter-spacing:.13em;margin:0 0 12px}
+#studio .pricingCard ul.cardFeatures{display:flex!important;flex-direction:column;gap:13px;list-style:none!important;padding:0!important;margin:0 0 15px!important;border:0!important;font:400 14px/1.42 system-ui!important;color:#334c62}
+#studio .pricingCard ul.cardFeatures li{margin:0!important;padding-left:24px;line-height:1.35;font-size:14px}
+#studio .pricingCard ul.cardFeatures li::before{display:grid;place-items:center;content:"✓";width:16px;height:16px;top:1px;left:0;background:#e9f1ed;color:#1b6c45;border-radius:50%;font-size:10px;font-weight:800}
+#studio .pricingCard .cardFeatures li b{font-weight:700;color:#1c3449;display:block;font-size:14px}
+#studio .pricingCard .cardFeatures li span{display:block;color:#536677;margin-top:3px;font-size:13px;line-height:1.38}
+#studio .cardPurpose{font-size:13px;line-height:1.5;color:#607185;padding-top:13px;border-top:1px solid #e4e8ec;margin:0 0 15px}
+#studio .upgradeNote{display:grid;gap:2px;border-left:2px solid #a9b7c5;color:#40586c;background:#f1f4f7;font-size:12px;line-height:1.4;padding:10px 12px;border-radius:0 6px 6px 0;margin:0 0 15px}
+#studio .upgradeNote b{font-size:13px;font-weight:720;color:#233b50}
+#studio .offerLine{display:grid;gap:2px;padding:0 0 11px;border-bottom:1px solid #e9e1d2;margin:0 0 13px;color:#715a2e;font-size:12px;line-height:1.4}
+#studio .offerLine b{font-weight:750;font-size:14px;color:#71511c}
+#studio .pricingCard .cardSelect,#studio .pricingCard .offerAction{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:45px;width:100%;border-radius:7px;border:1px solid #21394e!important;background:#20364a;color:#fff;font-size:14px!important;font-weight:700;text-align:left;padding:10px 13px!important;margin-top:auto!important}
 #studio .pricingCard .cardSelect .selected{display:none}
-#studio .pricingCard:has(input:checked) .cardSelect{background:#075da9;color:white;border-color:#075da9}
+#studio .pricingCard:has(input:checked) .cardSelect{background:#075da9;color:white;border-color:#075da9!important}
 #studio .pricingCard:has(input:checked) .cardSelect .selected{display:inline}
 #studio .pricingCard:has(input:checked) .cardSelect .unselected{display:none}
-#studio .pricingCard .offerAction{background:#203c50;color:#fff;border-color:#203c50;justify-content:space-between}
+#studio .tier-deep .cardSelect{background:#075da9;border-color:#075da9!important}
+#studio .pricingCard .offerAction{background:#f0daaa;color:#362b17;border-color:#c6a454!important}
 #studio .pricingCard .clensanOrganisms{border-top:1px solid #e4e9ed;padding-top:10px;color:#405a70;font-size:12px;margin:0 0 9px}
 #studio .pricingCard .clensanOrganisms summary{font-weight:600;line-height:1.4;color:#385369}
 #studio .pricingCard .clensanOrganisms ul{font-size:13px!important;margin:8px 0!important}
-#studio .pricingCard .clensanVideo{display:block;color:#075a94;font-size:12px;font-weight:600;margin:0 0 14px;text-decoration:underline;text-underline-offset:3px}
+#studio .pricingCard .clensanVideo{display:flex;align-items:center;gap:6px;color:#075a94;font-size:12px;font-weight:600;margin:0 0 14px;text-decoration:none;line-height:1.4}
+#studio .playIcon{display:inline-grid;place-items:center;background:#dae7f0;color:#075a94;border-radius:50%;width:19px;height:19px;flex:none;font-size:9px;padding-left:1px}
 #studio #view:has(.pricingGrid) .specialNote{background:transparent;padding:0 2px;color:#586d7e;font-size:12px!important;line-height:1.5}
 #studio main:has(.pricingGrid) #actions{border-top:1px solid #dbe3ea;padding-top:14px;gap:10px}
 #studio main:has(.pricingGrid) .helpLink{font-size:13px}
 @media(max-width:860px){
 #studio[open]:has(.pricingGrid){width:min(100%,580px);max-height:100dvh}
-#studio main:has(.pricingGrid){padding:16px 16px 18px}
-#studio #view:has(.pricingGrid){padding:16px 0 14px;gap:12px}
+#studio main:has(.pricingGrid){padding:15px 14px 15px}
+#studio #view:has(.pricingGrid){padding:14px 0;gap:12px}
 #studio #view:has(.pricingGrid) h1{font-size:27px}
-#studio .pricingGrid{grid-template-columns:minmax(0,1fr);gap:12px}
-#studio .pricingCard{padding:16px!important;border-top-width:3px!important}
-#studio .pricingCard .cardHeader{min-height:0}
-#studio .pricingCard .cardTitle strong{font-size:20px!important}
-#studio .cardPrice{margin:10px 0 13px}
-#studio .cardPrice>span{font-size:36px}
-#studio .pricingCard ul.cardFeatures{gap:10px;padding-top:12px!important;margin-bottom:14px!important}
+#studio .pricingGrid{grid-template-columns:minmax(0,1fr);gap:14px}
+#studio .pricingCard .cardHeader{grid-template-columns:35px minmax(0,1fr) auto;align-items:center;min-height:0;padding:16px 13px 15px;column-gap:10px}
+#studio .tierSymbol{width:34px;height:34px;margin:0;grid-column:1;grid-row:1}
+#studio .tierSymbol svg{width:25px;height:25px}
+#studio .cardTitle{grid-column:2;grid-row:1;align-self:center}
+#studio .pricingCard .cardTitle strong{font-size:21px!important}
+#studio .pricingCard.tier-sanitise .cardTitle strong{font-size:17px!important}
+#studio .pricingCard .cardHeader .cardPrice{grid-column:3;grid-row:1;align-self:center;margin-right:0}
+#studio .cardPrice>span{font-size:33px}
+#studio .pricingCard input{position:absolute;right:10px;top:8px;width:13px!important;height:13px!important;opacity:0}
+#studio .pricingCard input:focus-visible{opacity:1}
+#studio .cardBody{padding:14px}
+#studio .bodyLabel{margin-bottom:10px}
+#studio .pricingCard ul.cardFeatures{gap:10px;margin-bottom:13px!important}
 #studio .pricingCard ul.cardFeatures li{font-size:14px}
-#studio .pricingCard .cardSelect,#studio .pricingCard .offerAction{min-height:43px;font-size:14px!important}
+#studio .pricingCard .cardSelect,#studio .pricingCard .offerAction{min-height:42px;font-size:14px!important}
 #studio .pricingCard .clensanVideo{font-size:13px}
-#studio main:has(.pricingGrid) #actions{position:sticky;bottom:-1px;background:#f5f7f9;z-index:2;padding:10px 0 max(10px,env(safe-area-inset-bottom));margin-top:0;flex-wrap:wrap}
+#studio main:has(.pricingGrid) #actions{position:sticky;bottom:-1px;background:#f4f5f6;z-index:2;padding:10px 0 max(10px,env(safe-area-inset-bottom));margin-top:0;flex-wrap:wrap}
 #studio main:has(.pricingGrid) #actions #selectionLabel{display:none}
 #studio main:has(.pricingGrid) #actions #nextClean{flex:1}
 }
+@media(max-width:350px){#studio .pricingCard .cardHeader{grid-template-columns:minmax(0,1fr) auto}#studio .tierSymbol{display:none}#studio .cardTitle{grid-column:1}#studio .pricingCard .cardHeader .cardPrice{grid-column:2}}
 </style></head><body>
 <div class="home"><img src="https://www.appolocleaningservices.co.uk/ads/oxford/assets/appolo/appolo-skyline-logo.png" alt="Appolo Cleaning Services"><h1>Choose your carpet clean</h1><p>Three cleaning options, with a complimentary Steam Clean &amp; Antibacterial Sanitation upgrade included in Deep Clean. Compare prices using your room measurements.</p><small>Review preview - proposed packages and pricing only.</small><button class="primary" onclick="openStudio()">Compare my cleaning options</button><p class="visit"><strong>Based in Oxford?</strong> We’re happy to pop round, measure your rooms and give you a price. <a href="tel:07936838502">Call to arrange a home visit</a></p><div class="direct"><strong>Prefer to talk or send photos?</strong><a class="chatNow" href="https://wa.me/447936838502?text=Hi%20Appolo%2C%20could%20you%20help%20me%20with%20a%20carpet%20cleaning%20quote%3F" target="_blank" rel="noopener">WhatsApp</a><a href="tel:07936838502">Call 07936 838502</a><small>Attach photos in WhatsApp.</small></div><a href="./index.html?v=12">Original two-option preview</a><button style="background:none;border:none;text-decoration:underline;font-size:14px;padding:2px" onclick="openComparison()">Compare carpet cleaning methods</button></div>
 <dialog id="studio" aria-labelledby="title"><aside><div><strong>Carpet cleaning in Oxford</strong>Instant estimates only<br>£80 minimum · No obligation</div></aside><main><header><img src="https://www.appolocleaningservices.co.uk/ads/oxford/assets/appolo/appolo-skyline-logo.png" alt="Appolo Cleaning Services"><span id="progress"></span><button id="compareButton" onclick="openComparison()">Compare cleans</button><button aria-label="Close estimate" onclick="$('studio').close()">×</button></header><progress id="bar" max="5"></progress><section class="stack" id="view"></section><footer id="actions"></footer><a class="ask" href="https://wa.me/447936838502?text=Hi%20Appolo%2C%20could%20you%20help%20me%20with%20my%20carpet%20cleaning%20estimate%3F" target="_blank" rel="noopener">Unsure about anything? Message us on WhatsApp</a></main><div id="slides" role="region" aria-label="Compare carpet cleans" aria-roledescription="carousel">
@@ -623,11 +638,19 @@ function pickService(value){
  method=value;
  $('nextClean').disabled=false;$('selectionLabel').textContent=names[value]+' selected';
 }
-function cleanOption(value,title,items){
- const desc=value==='standard'?'Our essential clean':'Our recommended package';
- return '<label class="cleanOption pricingCard tier-'+value+'"><div class="cardHeader"><div class="cardTitle"><strong>'+title+'</strong><small class="recommendedText">'+desc+'</small></div><input type="radio" name="service" value="'+value+'" onchange="pickService(this.value)" '+(method===value?'checked':'')+'></div><div class="cardPrice"><span>£'+rates[value]+'</span><small>per m²</small></div><ul class="cardFeatures">'+items+'</ul>'+(value==='deep'?'<div class="upgradeNote"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l2.5 5 5.5.8-4 4 .9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-4 5.5-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> Complimentary sanitising upgrade included</div>':'')+'<span class="cardSelect"><span class="unselected">Select '+title+'</span><span class="selected">Selected <span aria-hidden="true">✓</span></span></span></label>'
+const cleaningIcons={
+ standard:'<path d="M4 28h26M7 24h20l-5-5H13zM20 19l6-12 5-3M26 7l4 2M9 32h22M5 36h27" />',
+ deep:'<rect x="5" y="11" width="28" height="16" rx="5"/><path d="M11 11V7h16v4M9 20c0-4 5-4 5 0s5 4 5 0 5-4 5 0 5 4 5 0M8 30h24M9 34h22"/>',
+ sanitise:'<path d="M19 4l13 5v10c0 8-5 13-13 17C11 32 6 27 6 19V9z"/><path d="M13 19l4 4 8-9M30 5l4-3M33 10h5"/>'
+};
+function pricingHeader(value,title,desc,price,radio=''){
+ return '<div class="cardHeader"><div class="tierSymbol" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+cleaningIcons[value]+'</svg></div><div class="cardTitle"><strong>'+title+'</strong><small class="recommendedText">'+desc+'</small></div><div class="cardPrice"><span>£'+price+'</span><small>per m²</small></div>'+radio+'</div>'
 }
-function sanitiseOffer(){return '<div class="cleanOption pricingCard sanitiseOffer tier-sanitise"><div class="cardHeader"><div class="cardTitle"><strong>Steam Clean &amp; Antibacterial Sanitation</strong><small class="recommendedText">Our most comprehensive package</small></div></div><div class="cardPrice"><span>£5</span><small>per m²</small></div><div class="offerLine"><b>Complimentary upgrade</b><span>Included with Deep Clean at £4/m²</span></div><ul class="cardFeatures">'+sanitiseList+'</ul><details class="clensanOrganisms"><summary>Clensan: tested bacteria &amp; treatment details</summary><ul><li>E. coli (Escherichia coli)</li><li>Salmonella Choleraesuis</li><li>Listeria monocytogenes</li><li>Staphylococcus aureus</li><li>Pseudomonas aeruginosa</li><li>Enterococcus hirae</li></ul><p>Based on Prochem’s testing when used according to the product label. For routine carpet sanitising, apply separately, allow 5–15 minutes of contact time, then rinse-extract. <a href="https://prochem.co.uk/pdf/pssb125c.pdf" target="_blank" rel="noopener">View the manufacturer’s specification</a>.</p></details><a class="clensanVideo" href="https://www.youtube.com/watch?v=QZvSgRjCymE" target="_blank" rel="noopener">▶ Watch Prochem’s Clensan demonstration</a><button class="offerAction" onclick="pickService(\'deep\');document.querySelector(\'input[value=deep]\').checked=true;choose(\'deep\')">Choose Deep Clean + upgrade <span aria-hidden="true">→</span></button></div>'}
+function cleanOption(value,title,items){
+ const desc=value==='standard'?'Essential carpet care':'Our recommended package';
+ return '<label class="cleanOption pricingCard tier-'+value+'">'+pricingHeader(value,title,desc,rates[value],'<input aria-label="Select '+title+'" type="radio" name="service" value="'+value+'" onchange="pickService(this.value)" '+(method===value?'checked':'')+'>')+'<div class="cardBody"><div class="bodyLabel">WHAT’S INCLUDED</div><ul class="cardFeatures">'+items+'</ul>'+(value==='deep'?'<div class="upgradeNote"><b>Complimentary upgrade</b><span>Steam Clean &amp; Antibacterial Sanitation included</span></div>':'<p class="cardPurpose">A straightforward clean for carpets that need a detergent rinse and extraction.</p>')+'<span class="cardSelect"><span class="unselected">Select '+title+'</span><span class="selected">Selected <span aria-hidden="true">✓</span></span><span class="selectArrow" aria-hidden="true">→</span></span></div></label>'
+}
+function sanitiseOffer(){return '<div class="cleanOption pricingCard sanitiseOffer tier-sanitise">'+pricingHeader('sanitise','Steam Clean &amp; Antibacterial Sanitation','Our most comprehensive package',5)+'<div class="cardBody"><div class="offerLine"><b>Complimentary upgrade</b><span>Included with Deep Clean at £4/m²</span></div><div class="bodyLabel">WHAT’S INCLUDED</div><ul class="cardFeatures"><li><b>Everything in Deep Clean</b></li><li><b>High-temperature extraction</b><span>Suitable extra heat for your carpet.</span></li><li><b>Prochem Clensan treatment</b><span>Reduces bacteria and associated odours, leaving carpets fresher as they dry, where suitable.</span></li></ul><details class="clensanOrganisms"><summary>Clensan: tested bacteria &amp; treatment details</summary><ul><li>E. coli (Escherichia coli)</li><li>Salmonella Choleraesuis</li><li>Listeria monocytogenes</li><li>Staphylococcus aureus</li><li>Pseudomonas aeruginosa</li><li>Enterococcus hirae</li></ul><p>Based on Prochem’s testing when used according to the product label. For routine carpet sanitising, apply separately, allow 5–15 minutes of contact time, then rinse-extract. <a href="https://prochem.co.uk/pdf/pssb125c.pdf" target="_blank" rel="noopener">View the manufacturer’s specification</a>.</p></details><a class="clensanVideo" href="https://www.youtube.com/watch?v=QZvSgRjCymE" target="_blank" rel="noopener"><span class="playIcon" aria-hidden="true">▶</span> Watch Prochem’s Clensan demonstration</a><button class="offerAction" onclick="pickService(\'deep\');document.querySelector(\'input[value=deep]\').checked=true;choose(\'deep\')">Choose Deep Clean + upgrade <span aria-hidden="true">→</span></button></div></div>'}
 function cleanScreen(){
  screen(1,'Choose your carpet clean', '<div class="pricingGrid"><div class="paidOptions" role="radiogroup" aria-label="Which clean would you like?">'+['standard','deep'].map(m=>cleanOption(m,names[m],m==='deep'?deepStages.map(([label,copy])=>'<li><b>'+label+'</b><span>'+copy+'</span></li>').join(''):'<li><b>Hot water extraction</b><span>In-tank detergent rinse using a wand.</span></li>')).join('')+'</div>'+sanitiseOffer()+'</div>'+contaminationNote,null,null,null,'£80 minimum · No booking required');
  $('actions').innerHTML='<small id="selectionLabel" aria-live="polite">'+(method?names[method]+' selected':'')+'</small><button id="nextClean" class="primary" onclick="choose(method)" '+(method?'':'disabled')+'>Continue →</button>';
