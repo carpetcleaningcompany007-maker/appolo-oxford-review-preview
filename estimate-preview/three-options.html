@@ -464,13 +464,13 @@ body:has(#studio[open]){overflow:hidden}
 }
 </style><style id="process-photo-v5">
 #studio .pricingCard .cardPhoto{height:168px}
-#studio .wandPhoto img{object-fit:cover;object-position:50% 0%}
+#studio .wandPhoto img{object-fit:cover;object-position:32% 45%}
 #studio .processPhotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr) 18px;gap:0 2px;background:#fff;position:relative}
 #studio .processPhotos figure{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;margin:0}
 #studio .processPhotos figure img{width:100%;height:calc(100% - 23px);object-fit:cover;object-position:59% 50%;min-height:0}
 #studio .processPhotos figure:nth-child(1) img{object-position:63% 55%}
-#studio .processPhotos figure:nth-child(2) img{object-position:48% 50%}
-#studio .processPhotos figure:nth-child(3) img{object-position:56% 18%}
+#studio .processPhotos figure:nth-child(2) img{object-position:50% 44%}
+#studio .processPhotos figure:nth-child(3) img{object-position:40% 50%}
 #studio .processPhotos figcaption{flex:none;min-height:23px;text-align:center;background:#f4f5f5;color:#294459;padding:4px 1px;font:650 10px/1.3 system-ui;white-space:nowrap}
 #studio .processPhotos .processCredit{grid-column:1/-1;text-align:center;align-self:center;font:400 9px/1.15 system-ui!important;color:#6e7d89}
 #studio .productPhoto img{height:144px;width:111px}
@@ -649,8 +649,8 @@ function pickService(value){
  $('nextClean').disabled=false;$('selectionLabel').textContent=names[value]+' selected';
 }
 const brochureMedia={
- standard:'<div class="cardPhoto wandPhoto"><img src="https://www.appolocleaningservices.co.uk/assets/results/optimized/carpet-extraction-800.webp" alt="Appolo cleaner operating a hot water extraction wand on a carpet" referrerpolicy="no-referrer"></div>',
- deep:'<div class="cardPhoto processPhotos"><figure><img src="https://www.appolocleaningservices.co.uk/ads/oxford/assets/img/pre-spray-action.jpg" alt="Applying a targeted pre-spray to carpet" referrerpolicy="no-referrer"><figcaption>1. Pre-spray</figcaption></figure><figure><img src="https://www.rotowashbrescia.it/static/img/slide06.jpg" alt="Rotowash dealer demonstration of a person operating a counter-rotating brush machine" referrerpolicy="no-referrer"><figcaption>2. CRB</figcaption></figure><figure><img src="https://www.appolocleaningservices.co.uk/assets/results/optimized/carpet-extraction-800.webp" alt="Appolo cleaner using a hot water extraction wand" referrerpolicy="no-referrer"><figcaption>3. Extraction</figcaption></figure><small class="processCredit">Process images · CRB demo: Rotowash Brescia</small></div>',
+ standard:'<div class="cardPhoto wandPhoto"><img src="https://www.thecarpetcleaningcrew.co.uk/assets/img/professional-cleaning-hero.png" alt="Illustration of a professional cleaner using a hot water extraction wand in a living room" referrerpolicy="no-referrer"></div>',
+ deep:'<div class="cardPhoto processPhotos"><figure><img src="https://www.thecarpetcleaningcrew.co.uk/assets/img/pre-spray-action.jpg" alt="Illustration of targeted pre-spray being applied to carpet" referrerpolicy="no-referrer"><figcaption>1. Pre-spray</figcaption></figure><figure><img src="https://www.thecarpetcleaningcrew.co.uk/carla-carpet-extraction.jpg" alt="Counter-rotating brush machine working through carpet pile" referrerpolicy="no-referrer"><figcaption>2. CRB agitation</figcaption></figure><figure><img src="https://www.thecarpetcleaningcrew.co.uk/assets/img/extraction-wand-action.jpg" alt="Illustration of professional carpet extraction with a wand" referrerpolicy="no-referrer"><figcaption>3. Extraction</figcaption></figure><small class="processCredit">Cleaning process illustrations &amp; examples</small></div>',
  sanitise:'<div class="cardPhoto productPhoto"><img src="https://prochem.co.uk/wp-content/uploads/B125-05_Clensan_2025_low.jpg" alt="Prochem Clensan 5 litre antibacterial sanitiser" referrerpolicy="no-referrer"><div><span>PROCHEM</span><strong>Clensan</strong><small>Antibacterial carpet treatment</small></div></div>'
 };
 function pricingHeader(value,title,desc,price,radio=''){
